@@ -1,7 +1,7 @@
 const rawSiteUrl =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SITE_URL) ||
   (typeof process !== 'undefined' && process.env?.SITE_URL) ||
-  'https://doradsoft.github.io/fyi';
+  'https://dorad.fyi';
 
 export const site = {
   name: 'Dorad Levinshtein',
