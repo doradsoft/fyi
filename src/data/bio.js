@@ -24,7 +24,7 @@ export const bio = {
         organization: 'Synopsys',
         logo: '/logos/synopsys.png',
         points: [
-          'Built a GenAI copilot feature for an IDE plugin.',
+          'Built a GenAI copilot feature for Euclide, the Synopsys IDE for chip design.',
           'Integrated multiple components into a deployment-ready product.',
         ],
         stack: 'Python, C++, Java, Docker, Splunk',
@@ -35,7 +35,7 @@ export const bio = {
         organization: 'Synopsys',
         logo: '/logos/synopsys.png',
         points: [
-          'Developed IDE plugins for VS Code and Eclipse.',
+          { text: 'Developed Euclide, an IDE for chip design, as plugins for VS Code and Eclipse.', url: 'https://www.synopsys.com/verification/ide/euclide.html' },
           'Set up modern procedures for CI/CD, git workflow, validation and review.',
         ],
         stack: 'Java, TypeScript, React',
@@ -66,6 +66,13 @@ export const bio = {
               'User notifications, a database trigger mechanism and a date and time library.',
               'Infrastructure for interfaces with multiple external systems.',
             ],
+            links: [
+              {
+                source: 'Mako, 2021, in Hebrew',
+                title: 'The IDF launches “Anashim”, a new system for managing units and caring for soldiers',
+                url: 'https://web.archive.org/web/20220704051840/https:/www.mako.co.il/pzm-soldiers/Article-7a2d833b443f771026.htm',
+              },
+            ],
           },
           {
             title: 'Junior Full Stack ABAP Developer',
@@ -73,6 +80,13 @@ export const bio = {
             points: [
               'A software provisioning client (C#, .NET) and an FTP client.',
               'A synchronization interface with a legacy system.',
+            ],
+            links: [
+              {
+                source: 'People and Computers, 2017, in Hebrew',
+                title: 'The IDF launches a human resources module in its ERP system',
+                url: 'https://web.archive.org/web/20220704051133/https:/www.pc.co.il/news/240446/',
+              },
             ],
           },
         ],
@@ -135,7 +149,7 @@ export const bio = {
         role: 'מהנדס תוכנה, AI',
         organization: 'Synopsys',
         logo: '/logos/synopsys.png',
-        points: ['פיתוח עוזר GenAI לתוסף של סביבת פיתוח.', 'חיבור של כמה רכיבים למוצר אחד שמוכן להפצה.'],
+        points: ['פיתוח עוזר GenAI ל־Euclide, סביבת הפיתוח של Synopsys לתכנון שבבים.', 'חיבור של כמה רכיבים למוצר אחד שמוכן להפצה.'],
         stack: 'Python, C++, Java, Docker, Splunk',
       },
       {
@@ -144,7 +158,7 @@ export const bio = {
         organization: 'Synopsys',
         logo: '/logos/synopsys.png',
         points: [
-          'פיתוח תוספים ל־VS Code ול־Eclipse.',
+          { text: 'פיתוח Euclide, סביבת פיתוח לתכנון שבבים, כתוסף ל־VS Code ול־Eclipse.', url: 'https://www.synopsys.com/verification/ide/euclide.html' },
           'הגדרת נהלים מודרניים ל־CI/CD, לעבודה עם git, לבדיקות ולסקירות.',
         ],
         stack: 'Java, TypeScript, React',
@@ -175,11 +189,25 @@ export const bio = {
               'התראות למשתמשים, מנגנון טריגרים במסד הנתונים וספריית תאריכים.',
               'תשתית לממשקים עם כמה מערכות חיצוניות.',
             ],
+            links: [
+              {
+                source: 'מאקו, 2021',
+                title: 'צה״ל משיק מערכת חדשה לניהול היחידה וטיפול בפרט',
+                url: 'https://web.archive.org/web/20220704051840/https:/www.mako.co.il/pzm-soldiers/Article-7a2d833b443f771026.htm',
+              },
+            ],
           },
           {
             title: 'מפתח Full Stack ABAP זוטר',
             duration: 'ארבע שנים',
             points: ['לקוח להפצת תוכנה (C#, .NET) ולקוח FTP.', 'ממשק סנכרון עם מערכת ותיקה.'],
+            links: [
+              {
+                source: 'אנשים ומחשבים, 2017',
+                title: 'צה״ל העלה מודול משאבי אנוש ב־ERP בפרויקט במיליוני שקלים',
+                url: 'https://web.archive.org/web/20220704051133/https:/www.pc.co.il/news/240446/',
+              },
+            ],
           },
         ],
         stack: 'ABAP, C#, .NET, Node.js, Splunk',

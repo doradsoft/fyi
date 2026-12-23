@@ -71,6 +71,18 @@ export function BioPage() {
                       <h4>{role.title}</h4>
                       <p className="muted">{role.duration}</p>
                       <Points points={role.points} />
+                      {role.links?.map((link) => (
+                        <a
+                          key={link.url}
+                          className="press"
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <span>{link.source}</span>
+                          {link.title}
+                        </a>
+                      ))}
                     </li>
                   ))}
                 </ol>
