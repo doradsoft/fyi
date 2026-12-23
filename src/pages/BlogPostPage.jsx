@@ -20,7 +20,6 @@ export function BlogPostPage({ slug }) {
       <PageHeader
         title={post.title}
         lead={post.description}
-        copy={4}
         trail={[{ label: 'Blog', path: '/blog/' }]}
       >
         <p className="row-meta">

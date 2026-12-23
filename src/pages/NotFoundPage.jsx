@@ -3,8 +3,8 @@ import { Link } from '../lib/router.jsx';
 export function NotFoundPage() {
   return (
     <section className="band not-found">
-      <p className="void" aria-hidden="true">
-        VOID
+      <p className="echo" aria-hidden="true">
+        404
       </p>
       <h1>Page not found</h1>
       <p className="lead">The page you are looking for does not exist or has moved.</p>

@@ -1,7 +1,7 @@
 import { Link } from '../lib/router.jsx';
 import { Mark } from './Mark.jsx';
 
-export function PageHeader({ title, lead, copy, trail = [], children }) {
+export function PageHeader({ title, lead, trail = [], children }) {
   return (
     <header className="band page-header">
       <div className="page-title">
@@ -20,10 +20,7 @@ export function PageHeader({ title, lead, copy, trail = [], children }) {
       </div>
       <Link className="impression" to="/">
         <Mark />
-        <span className="impression-label">
-          <span>Copy {copy} of 4</span>
-          <span>Write on the top copy</span>
-        </span>
+        <span className="impression-label">Write your own on the home page</span>
       </Link>
     </header>
   );

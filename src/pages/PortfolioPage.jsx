@@ -16,7 +16,6 @@ export function PortfolioPage() {
       <PageHeader
         title="Portfolio"
         lead="Selected software engineering projects, web applications, and open-source tools."
-        copy={3}
       />
       <section className="band" aria-label="Project list">
         <TagFilter

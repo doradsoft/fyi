@@ -3,14 +3,14 @@ import { Link, useRouter } from '../lib/router.jsx';
 
 const pages = {
   '/': 'home',
-  '/bio/': 'canary',
-  '/portfolio/': 'pink',
-  '/blog/': 'goldenrod',
+  '/bio/': 'butter',
+  '/portfolio/': 'blush',
+  '/blog/': 'apricot',
 };
 
-function getPly(path) {
+function getTint(path) {
   if (path.startsWith('/blog/')) return pages['/blog/'];
-  return pages[path] ?? 'white';
+  return pages[path] ?? 'plain';
 }
 
 export function Layout({ children }) {
@@ -22,7 +22,7 @@ export function Layout({ children }) {
   };
 
   return (
-    <div className={`page ply-${getPly(path)}`}>
+    <div className={`page tint-${getTint(path)}`}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -37,7 +37,7 @@ export function Layout({ children }) {
               key={item.path}
               to={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-              className={`tab ply-${pages[item.path] === 'home' ? 'white' : pages[item.path]}`}
+              className={`tab tint-${pages[item.path] === 'home' ? 'plain' : pages[item.path]}`}
             >
               {item.label}
             </Link>

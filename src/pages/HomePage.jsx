@@ -31,7 +31,7 @@ export function HomePage() {
         <Pad />
       </section>
 
-      <section id="contact" className="band split ply-canary" aria-labelledby="contact-heading">
+      <section id="contact" className="band split sheet-band tint-butter" aria-labelledby="contact-heading">
         <div className="section-title">
           <h2 id="contact-heading">Contact</h2>
           <Link className="text-link" to="/bio/">
@@ -41,7 +41,7 @@ export function HomePage() {
         <ContactRows />
       </section>
 
-      <section className="band split ply-pink" aria-labelledby="featured-portfolio-heading">
+      <section className="band split sheet-band tint-blush" aria-labelledby="featured-portfolio-heading">
         <div className="section-title">
           <h2 id="featured-portfolio-heading">Portfolio</h2>
           <Link className="text-link" to="/portfolio/">
@@ -51,7 +51,7 @@ export function HomePage() {
         <ProjectList projects={featuredProjects} />
       </section>
 
-      <section className="band split ply-goldenrod" aria-labelledby="latest-blog-heading">
+      <section className="band split sheet-band tint-apricot" aria-labelledby="latest-blog-heading">
         <div className="section-title">
           <h2 id="latest-blog-heading">Writing</h2>
           <Link className="text-link" to="/blog/">

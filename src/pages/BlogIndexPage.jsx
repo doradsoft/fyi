@@ -14,7 +14,6 @@ export function BlogIndexPage() {
       <PageHeader
         title="Blog"
         lead="Notes on web performance, static site generation, SEO, AEO, and software engineering."
-        copy={4}
       />
       <section className="band" aria-label="Blog posts">
         <TagFilter

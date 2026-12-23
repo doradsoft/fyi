@@ -2,9 +2,9 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { applyClientMeta, normalizePath } from './seo.js';
 
-// Swaps the page like tearing the top sheet off a pad. The motion itself is the
+// Swaps the page by sliding a new sheet over the old one. The motion itself is the
 // ::view-transition CSS; browsers without support just switch.
-function tearOff(update) {
+function slideOver(update) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!document.startViewTransition || reduceMotion) {
     update();
@@ -49,7 +49,7 @@ export function RouterProvider({ initialPath, children }) {
       return;
     }
     window.history.pushState({}, '', next);
-    tearOff(() => {
+    slideOver(() => {
       setPath(next);
       window.scrollTo({ top: 0, behavior: 'instant' });
     });

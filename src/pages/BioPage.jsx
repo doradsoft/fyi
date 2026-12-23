@@ -5,7 +5,7 @@ import { PageHeader } from '../components/PageHeader.jsx';
 export function BioPage() {
   return (
     <>
-      <PageHeader title="Bio" lead={bio.headline} copy={2} />
+      <PageHeader title="Bio" lead={bio.headline} />
 
       <section className="band split" aria-labelledby="about-heading">
         <h2 id="about-heading">About</h2>

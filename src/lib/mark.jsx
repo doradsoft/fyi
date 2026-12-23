@@ -1,21 +1,21 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 // The mark is whatever is written on the home page pad. Every other page shows
-// the same mark as a carbon copy. Coordinates live in a 1000 x 560 viewBox.
+// the same mark, seen through the sheets. Coordinates live in a 1000 x 640 viewBox.
 export const MARK_WIDTH = 1000;
-export const MARK_HEIGHT = 560;
+export const MARK_HEIGHT = 640;
 
 const STORAGE_KEY = 'fyi-mark';
 
 // Handwritten "fyi", shown until the visitor writes something.
 const SAMPLE_STROKES = [
-  'M150 352 C250 322 372 196 352 98 C340 42 284 74 272 190 C262 300 262 420 240 498 C226 540 196 516 222 450 C246 392 300 352 366 330',
-  'M414 236 C392 312 398 366 446 356 C500 344 540 288 556 232 C546 330 540 440 488 504 C450 544 418 512 456 446 C496 384 570 352 650 300',
-  'M696 232 C676 296 672 356 712 352 C762 344 806 304 850 262',
-  'M716 142 L722 146',
+  'M150 376 C250 346 372 220 352 122 C340 66 284 98 272 214 C262 324 262 444 240 522 C226 564 196 540 222 474 C246 416 300 376 366 354',
+  'M414 260 C392 336 398 390 446 380 C500 368 540 312 556 256 C546 354 540 464 488 528 C450 568 418 536 456 470 C496 408 570 376 650 324',
+  'M696 256 C676 320 672 380 712 376 C762 368 806 328 850 286',
+  'M716 166 L722 170',
 ];
 
-const EMPTY = { strokes: SAMPLE_STROKES, stamp: null, sample: true };
+const EMPTY = { strokes: SAMPLE_STROKES, date: null, sample: true };
 
 const MarkContext = createContext(null);
 
@@ -57,8 +57,8 @@ export function MarkProvider({ children }) {
           strokes: current.sample ? [stroke] : [...current.strokes, stroke],
           sample: false,
         })),
-      addStamp: (stamp) => save((current) => ({ ...current, stamp })),
-      clear: () => save(() => ({ strokes: [], stamp: null, sample: false })),
+      addDate: (date) => save((current) => ({ ...current, date })),
+      clear: () => save(() => ({ strokes: [], date: null, sample: false })),
     };
   }, [mark]);
 

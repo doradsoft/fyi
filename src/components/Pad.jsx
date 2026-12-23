@@ -3,14 +3,15 @@ import { Link } from '../lib/router.jsx';
 import { MARK_HEIGHT, MARK_WIDTH, pointsToPath, useMark } from '../lib/mark.jsx';
 import { Mark } from './Mark.jsx';
 
+// Nearest sheet first.
 const copies = [
-  { label: 'Bio', path: '/bio/', ply: 'canary' },
-  { label: 'Portfolio', path: '/portfolio/', ply: 'pink' },
-  { label: 'Blog', path: '/blog/', ply: 'goldenrod' },
+  { label: 'Bio', path: '/bio/', tint: 'butter' },
+  { label: 'Portfolio', path: '/portfolio/', tint: 'blush' },
+  { label: 'Blog', path: '/blog/', tint: 'apricot' },
 ];
 
 export function Pad() {
-  const { mark, addStroke, addStamp, clear } = useMark();
+  const { mark, addStroke, addDate, clear } = useMark();
   const points = useRef(null);
   const [liveStroke, setLiveStroke] = useState(null);
 
@@ -42,24 +43,38 @@ export function Pad() {
     setLiveStroke(null);
   };
 
-  const stamp = () =>
-    addStamp(
+  const addToday = () =>
+    addDate(
       new Date()
         .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-        .toUpperCase()
     );
 
-  const isBlank = mark.strokes.length === 0 && !mark.stamp && !liveStroke;
+  const isBlank = mark.strokes.length === 0 && !mark.date && !liveStroke;
+
+  // Sheets further back drift more, which reads as depth.
+  const tilt = (event) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const { style } = event.currentTarget;
+    style.setProperty('--drift-x', ((event.clientX - box.left) / box.width - 0.5).toFixed(3));
+    style.setProperty('--drift-y', ((event.clientY - box.top) / box.height - 0.5).toFixed(3));
+  };
 
   return (
-    <div className="pad">
-      <div className="sheet sheet-top">
-        <p className="sheet-head">
-          <strong>For your information</strong>
-          <span>Top copy</span>
-        </p>
+    <div className="pad" onPointerMove={tilt}>
+      <div className="stack">
+        {copies.map((copy, index) => (
+          <Link
+            key={copy.path}
+            className={`sheet sheet-back tint-${copy.tint}`}
+            style={{ '--depth': index + 1 }}
+            to={copy.path}
+          >
+            <span className="sheet-label">{copy.label}</span>
+            <Mark liveStroke={liveStroke} />
+          </Link>
+        ))}
         <div
-          className="sheet-area"
+          className="sheet sheet-front"
           onPointerDown={start}
           onPointerMove={move}
           onPointerUp={finish}
@@ -68,25 +83,17 @@ export function Pad() {
           <Mark liveStroke={liveStroke} />
           {isBlank && <p className="sheet-hint">Write here</p>}
         </div>
-        <div className="sheet-foot">
-          <p>Press hard. You are making 4 copies.</p>
-          <div className="sheet-tools">
-            <button type="button" onClick={stamp}>
-              Stamp it
-            </button>
-            <button type="button" onClick={clear}>
-              New sheet
-            </button>
-          </div>
-        </div>
       </div>
-      <div className="copies">
-        {copies.map((copy) => (
-          <Link key={copy.path} className={`sheet sheet-copy ply-${copy.ply}`} to={copy.path}>
-            <Mark liveStroke={liveStroke} />
-            <span className="sheet-label">{copy.label}</span>
-          </Link>
-        ))}
+      <div className="pad-foot">
+        <p>Write something. It shows through on every page.</p>
+        <div className="pad-tools">
+          <button type="button" onClick={addToday}>
+            Add date
+          </button>
+          <button type="button" onClick={clear}>
+            Clear
+          </button>
+        </div>
       </div>
     </div>
   );
