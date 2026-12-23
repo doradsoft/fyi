@@ -1,60 +1,61 @@
 import { site } from '../data/site.js';
+import { getDistance } from '../lib/distance.js';
+import { languages } from '../lib/i18n.js';
 import { Link, useRouter } from '../lib/router.jsx';
-
-const pages = {
-  '/': 'home',
-  '/bio/': 'butter',
-  '/portfolio/': 'blush',
-  '/blog/': 'apricot',
-};
-
-function getTint(path) {
-  if (path.startsWith('/blog/')) return pages['/blog/'];
-  return pages[path] ?? 'plain';
-}
+import { Typed, useText } from '../lib/typing.jsx';
 
 export function Layout({ children }) {
-  const { path } = useRouter();
+  const { lang, route } = useRouter();
+  const text = useText();
 
-  const isActive = (navPath) => {
-    if (navPath === '/') return path === '/';
-    return path === navPath || path.startsWith(navPath);
-  };
+  const isActive = (path) => (path === '/' ? route === '/' : route.startsWith(path));
+  const current = site.nav.find((item) => isActive(item.path));
 
   return (
-    <div className={`page tint-${getTint(path)}`}>
+    <div className="page">
       <a className="skip-link" href="#main-content">
-        Skip to content
+        {text.skip}
       </a>
 
       <header className="site-header">
-        <Link className="brand" to="/">
-          {site.name}
-        </Link>
-        <nav className="nav" aria-label="Primary">
+        <nav className="nav" aria-label={text.primaryNav}>
           {site.nav.map((item) => (
             <Link
               key={item.path}
               to={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-              className={`tab tint-${pages[item.path] === 'home' ? 'plain' : pages[item.path]}`}
             >
-              {item.label}
+              <Typed>{text[item.key]}</Typed>
+              {current && current !== item && (
+                <sup aria-hidden="true">{getDistance(text[current.key], text[item.key])}</sup>
+              )}
+            </Link>
+          ))}
+        </nav>
+        <nav className="toggle" aria-label={text.languageNav}>
+          {languages.map((language) => (
+            <Link
+              key={language.code}
+              to={route}
+              lang={language.code}
+              hrefLang={language.code}
+              aria-label={language.name}
+              aria-current={language.code === lang ? 'true' : undefined}
+            >
+              {language.label}
             </Link>
           ))}
         </nav>
       </header>
 
-      <main id="main-content">
-        {children}
-      </main>
+      <main id="main-content">{children}</main>
 
       <footer className="site-footer">
         <p>
-          &copy; {new Date().getFullYear()} {site.name}
+          &copy; {new Date().getFullYear()} {text.firstName} {text.lastName}
         </p>
         <div className="footer-links">
-          <a href={`mailto:${site.author.email}`}>Email</a>
+          <a href={`mailto:${site.author.email}`}>{text.email}</a>
           <a href={site.author.github} target="_blank" rel="noreferrer">
             GitHub
           </a>

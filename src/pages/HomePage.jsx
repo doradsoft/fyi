@@ -1,65 +1,48 @@
-import { site } from '../data/site.js';
-import { bio } from '../data/bio.js';
 import { projects } from '../data/projects.js';
 import { posts } from '../data/posts.js';
 import { ContactRows } from '../components/ContactRows.jsx';
-import { Pad } from '../components/Pad.jsx';
+import { Hero } from '../components/Hero.jsx';
 import { PostList } from '../components/PostList.jsx';
 import { ProjectList } from '../components/ProjectList.jsx';
-import { Link } from '../lib/router.jsx';
+import { Link, useRouter } from '../lib/router.jsx';
+import { Typed, useText } from '../lib/typing.jsx';
+
+function Section({ id, title, link, children }) {
+  return (
+    <section className="band" aria-labelledby={id}>
+      <div className="section-title">
+        <h2 id={id}>
+          <Typed>{title}</Typed>
+        </h2>
+        <Link className="text-link" to={link.to}>
+          {link.label}
+        </Link>
+      </div>
+      {children}
+    </section>
+  );
+}
 
 export function HomePage() {
-  const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
-  const latestPosts = posts.slice(0, 3);
+  const { lang } = useRouter();
+  const text = useText();
 
   return (
     <>
-      <section className="band hero">
-        <div className="hero-text">
-          <p className="role">{site.author.role}</p>
-          <h1>{site.name}</h1>
-          <p className="lead">{bio.summary}</p>
-          <div className="actions">
-            <a className="button primary" href={`mailto:${site.author.email}`}>
-              Get in touch
-            </a>
-            <Link className="button" to="/portfolio/">
-              View portfolio
-            </Link>
-          </div>
-        </div>
-        <Pad />
-      </section>
-
-      <section id="contact" className="band split sheet-band tint-butter" aria-labelledby="contact-heading">
-        <div className="section-title">
-          <h2 id="contact-heading">Contact</h2>
-          <Link className="text-link" to="/bio/">
-            Read bio
-          </Link>
-        </div>
+      <Hero key={lang} />
+      <Section
+        id="portfolio"
+        title={text.portfolio}
+        link={{ to: '/portfolio/', label: text.allProjects }}
+      >
+        <ProjectList projects={projects.filter((project) => project.featured)} />
+      </Section>
+      <Section id="writing" title={text.writing} link={{ to: '/blog/', label: text.allPosts }}>
+        <PostList posts={posts.slice(0, 3)} />
+      </Section>
+      <Section id="contact" title={text.contact} link={{ to: '/bio/', label: text.readBio }}>
         <ContactRows />
-      </section>
-
-      <section className="band split sheet-band tint-blush" aria-labelledby="featured-portfolio-heading">
-        <div className="section-title">
-          <h2 id="featured-portfolio-heading">Portfolio</h2>
-          <Link className="text-link" to="/portfolio/">
-            All projects
-          </Link>
-        </div>
-        <ProjectList projects={featuredProjects} />
-      </section>
-
-      <section className="band split sheet-band tint-apricot" aria-labelledby="latest-blog-heading">
-        <div className="section-title">
-          <h2 id="latest-blog-heading">Writing</h2>
-          <Link className="text-link" to="/blog/">
-            All posts
-          </Link>
-        </div>
-        <PostList posts={latestPosts} />
-      </section>
+      </Section>
     </>
   );
 }

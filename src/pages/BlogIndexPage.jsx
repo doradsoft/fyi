@@ -1,32 +1,32 @@
 import { useState } from 'react';
-import { posts, getAllPostTags } from '../data/posts.js';
+import { getAllPostTags, posts } from '../data/posts.js';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { PostList } from '../components/PostList.jsx';
 import { TagFilter } from '../components/TagFilter.jsx';
+import { useText } from '../lib/typing.jsx';
 
 export function BlogIndexPage() {
+  const text = useText();
   const [selectedTag, setSelectedTag] = useState('All');
-  const visiblePosts =
+  const visible =
     selectedTag === 'All' ? posts : posts.filter((post) => post.tags.includes(selectedTag));
 
   return (
     <>
-      <PageHeader
-        title="Blog"
-        lead="Notes on web performance, static site generation, SEO, AEO, and software engineering."
-      />
-      <section className="band" aria-label="Blog posts">
+      <PageHeader title={text.blog} lead={text.blogLead} />
+      <section className="band" aria-label={text.blog}>
         <TagFilter
-          label="Filter posts by tag"
+          label={text.filterPosts}
+          allLabel={text.all}
           tags={getAllPostTags()}
           itemCount={posts.length}
           selected={selectedTag}
           onSelect={setSelectedTag}
         />
-        <PostList posts={visiblePosts} headingLevel="h2" />
+        <PostList posts={visible} headingLevel="h2" />
         <p className="after-list">
           <a className="text-link" href="/rss.xml">
-            RSS feed
+            {text.rss}
           </a>
         </p>
       </section>

@@ -1,8 +1,8 @@
 // Filtering a handful of entries is noise, so the control appears once a list
 // is long enough to need it.
-const MIN_ITEMS = 4;
+const MIN_ITEMS = 8;
 
-export function TagFilter({ label, tags, itemCount, selected, onSelect }) {
+export function TagFilter({ label, allLabel, tags, itemCount, selected, onSelect }) {
   if (itemCount < MIN_ITEMS) return null;
 
   return (
@@ -14,7 +14,7 @@ export function TagFilter({ label, tags, itemCount, selected, onSelect }) {
           onClick={() => onSelect(tag)}
           aria-pressed={selected === tag}
         >
-          {tag}
+          {tag === 'All' ? allLabel : tag}
         </button>
       ))}
     </div>

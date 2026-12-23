@@ -1,31 +1,29 @@
 import { useState } from 'react';
-import { projects, getAllProjectTags } from '../data/projects.js';
+import { getAllProjectTags, projects } from '../data/projects.js';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { ProjectList } from '../components/ProjectList.jsx';
 import { TagFilter } from '../components/TagFilter.jsx';
+import { useText } from '../lib/typing.jsx';
 
 export function PortfolioPage() {
+  const text = useText();
   const [selectedTag, setSelectedTag] = useState('All');
-  const visibleProjects =
-    selectedTag === 'All'
-      ? projects
-      : projects.filter((project) => project.tags.includes(selectedTag));
+  const visible =
+    selectedTag === 'All' ? projects : projects.filter((project) => project.tags.includes(selectedTag));
 
   return (
     <>
-      <PageHeader
-        title="Portfolio"
-        lead="Selected software engineering projects, web applications, and open-source tools."
-      />
-      <section className="band" aria-label="Project list">
+      <PageHeader title={text.portfolio} lead={text.portfolioLead} />
+      <section className="band" aria-label={text.portfolio}>
         <TagFilter
-          label="Filter projects by tag"
+          label={text.filterProjects}
+          allLabel={text.all}
           tags={getAllProjectTags()}
           itemCount={projects.length}
           selected={selectedTag}
           onSelect={setSelectedTag}
         />
-        <ProjectList projects={visibleProjects} headingLevel="h2" detailed />
+        <ProjectList projects={visible} headingLevel="h2" />
       </section>
     </>
   );

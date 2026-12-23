@@ -1,27 +1,26 @@
-import { Link } from '../lib/router.jsx';
-import { Mark } from './Mark.jsx';
+import { site } from '../data/site.js';
+import { getDistance } from '../lib/distance.js';
+import { useRouter } from '../lib/router.jsx';
+import { Typed, useText } from '../lib/typing.jsx';
+import { DistanceMap } from './DistanceMap.jsx';
 
-export function PageHeader({ title, lead, trail = [], children }) {
+// The title of the page, measured from the page the visitor came from.
+export function PageHeader({ title, lead }) {
+  const { previousRoute } = useRouter();
+  const text = useText();
+  const matches = site.nav.filter((item) => previousRoute.startsWith(item.path));
+  const previousTitle = text[(matches.at(-1) ?? site.nav[0]).key];
+  const from = previousTitle === title ? text.home : previousTitle;
+
   return (
-    <header className="band page-header">
-      <div className="page-title">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link to="/">Home</Link>
-          {trail.map((item) => (
-            <Link key={item.path} to={item.path}>
-              {item.label}
-            </Link>
-          ))}
-          <span aria-current="page">{title}</span>
-        </nav>
-        {children}
-        <h1 className={title.length > 24 ? 'long' : undefined}>{title}</h1>
-        <p className="lead">{lead}</p>
+    <header className="page-header">
+      <DistanceMap key={title} from={from} to={title} />
+      <div className="page-intro">
+        <p className="lead">
+          <Typed>{lead}</Typed>
+        </p>
+        <p className="muted">{text.fromTo(from, title, getDistance(from, title))}</p>
       </div>
-      <Link className="impression" to="/">
-        <Mark />
-        <span className="impression-label">Write your own on the home page</span>
-      </Link>
     </header>
   );
 }

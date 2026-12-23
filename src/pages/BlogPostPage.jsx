@@ -1,37 +1,44 @@
-import { posts, getPostBySlug } from '../data/posts.js';
+import { posts as allPosts, getPostBySlug } from '../data/posts.js';
 import { site } from '../data/site.js';
-import { PageHeader } from '../components/PageHeader.jsx';
-import { formatDate } from '../lib/date.js';
-import { Link } from '../lib/router.jsx';
+import { formatDate, localize } from '../lib/i18n.js';
+import { Link, useRouter } from '../lib/router.jsx';
+import { useText } from '../lib/typing.jsx';
 import { NotFoundPage } from './NotFoundPage.jsx';
 
 export function BlogPostPage({ slug }) {
-  const post = getPostBySlug(slug);
-  if (!post) {
+  const { lang } = useRouter();
+  const text = useText();
+  const entry = getPostBySlug(slug);
+  if (!entry) {
     return <NotFoundPage />;
   }
 
+  const post = localize(entry, lang);
+  const posts = allPosts.map((item) => localize(item, lang));
   const currentIndex = posts.findIndex((item) => item.slug === slug);
   const previousPost = currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
   const nextPost = currentIndex > 0 ? posts[currentIndex - 1] : null;
 
   return (
     <article>
-      <PageHeader
-        title={post.title}
-        lead={post.description}
-        trail={[{ label: 'Blog', path: '/blog/' }]}
-      >
-        <p className="row-meta">
-          <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
+      <header className="post-header">
+        <nav className="breadcrumbs" aria-label={text.breadcrumb}>
+          <Link to="/">{text.home}</Link>
+          <Link to="/blog/">{text.blog}</Link>
+        </nav>
+        <h1>{post.title}</h1>
+        <p className="lead">{post.description}</p>
+        <p className="row-links muted">
+          <time dateTime={post.datePublished}>{formatDate(post.datePublished, lang)}</time>
           <span>{post.readingTime}</span>
           {post.dateModified !== post.datePublished && (
             <span>
-              Updated <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time>
+              {text.updated}{' '}
+              <time dateTime={post.dateModified}>{formatDate(post.dateModified, lang)}</time>
             </span>
           )}
         </p>
-      </PageHeader>
+      </header>
 
       <div className="band article-body">
         <div className="prose">
@@ -58,34 +65,32 @@ export function BlogPostPage({ slug }) {
             return <p key={index}>{block.text}</p>;
           })}
         </div>
-        <aside className="author" aria-label="About the author">
+        <aside className="author">
           <p>
-            Written by <strong>{site.author.name}</strong>, {site.author.role}
+            {text.writtenBy}{' '}
+            <Link className="text-link" to="/bio/">
+              {text.firstName} {text.lastName}
+            </Link>
           </p>
           <p>
-            Questions or thoughts? Email{' '}
+            {text.postContact}{' '}
             <a className="text-link" href={`mailto:${site.author.email}`}>
-              {site.author.email}
-            </a>{' '}
-            or visit the{' '}
-            <Link className="text-link" to="/bio/">
-              bio page
-            </Link>
-            .
+              <bdi>{site.author.email}</bdi>
+            </a>
           </p>
         </aside>
       </div>
 
-      <nav className="band post-nav" aria-label="Post navigation">
+      <nav className="band post-nav" aria-label={text.blog}>
         {previousPost && (
           <Link to={`/blog/${previousPost.slug}/`}>
-            <span>Previous</span>
+            <span>{text.previous}</span>
             <strong>{previousPost.title}</strong>
           </Link>
         )}
         {nextPost && (
           <Link className="next" to={`/blog/${nextPost.slug}/`}>
-            <span>Next</span>
+            <span>{text.next}</span>
             <strong>{nextPost.title}</strong>
           </Link>
         )}
