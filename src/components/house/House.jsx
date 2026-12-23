@@ -4,17 +4,17 @@ import { site } from '../../data/site.js';
 import { localize } from '../../lib/i18n.js';
 import { Link, useRouter } from '../../lib/router.jsx';
 import { Typed, useText } from '../../lib/typing.jsx';
-import { LivingScene } from './LivingScene.jsx';
+import { OffWorkFloor } from './OffWorkFloor.jsx';
 import { ProjectShelf } from './ProjectShelf.jsx';
 import { RoofScene } from './RoofScene.jsx';
 import { StudyScene } from './StudyScene.jsx';
-import { SynagogueScene } from './SynagogueScene.jsx';
 import { WorkScene } from './WorkScene.jsx';
 import { followBall } from './ball.js';
 import { playSwitch } from './switch.js';
 
 // `stops` are the points the ball touches, in the drawing's own units. An x of
-// 'side' is the wall next to the caption, which depends on layout and language.
+// 'side' is the wall next to the caption and 'wall' is the wall
+// facing the middle of the house. Both depend on layout and language.
 function Room({ id, stops, scene, flip = false, children }) {
   const text = useText();
   return (
@@ -84,18 +84,10 @@ export function House() {
         </Link>
       </Room>
       <ProjectShelf />
-      {/* The ball never touches the open scroll or the book: it goes around. */}
-      <Room
-        id="synagogue"
-        flip
-        scene={<SynagogueScene />}
-        stops={[
-          ['side', 60],
-          ['side', 380],
-        ]}
-      />
+      {/* The ball never touches the open book: it goes around. */}
       <Room
         id="study"
+        flip
         scene={<StudyScene />}
         stops={[
           [320, 46],
@@ -118,15 +110,7 @@ export function House() {
           <Typed>{text.allPosts}</Typed>
         </Link>
       </Room>
-      <Room
-        id="living"
-        flip
-        scene={<LivingScene />}
-        stops={[
-          [592, 70],
-          [528, 318],
-        ]}
-      />
+      <OffWorkFloor />
       <svg className="trail" aria-hidden="true">
         <path />
       </svg>

@@ -20,14 +20,9 @@ export const ui = {
         title: 'CV',
         text: 'Four roles in more than ten years. In each one I adapt to what the organization needs and to what makes the role unique.',
       },
-      synagogue: { title: 'Off work', text: 'Reading the Torah, basketball and trips.' },
       study: {
         title: 'Writing',
         text: 'An open book, two chairs and a good argument. When there is something to tell, I write it down.',
-      },
-      living: {
-        title: 'Family',
-        text: 'The ball comes to rest in the living room, with everyone.',
       },
     },
     portfolioLead: 'Websites, apps and developer tools.',
@@ -45,6 +40,7 @@ export const ui = {
     offWork: {
       title: 'Off work',
       torah: 'Reading the Torah',
+      family: 'Family',
       basketball: 'Basketball',
       trips: 'Trips',
     },
@@ -87,14 +83,9 @@ export const ui = {
         title: 'קורות חיים',
         text: 'ארבעה תפקידים ביותר מעשר שנים. בכל אחד אני מתאים את עצמי לצרכים של הארגון ולמה שמייחד את התפקיד.',
       },
-      synagogue: { title: 'מחוץ לעבודה', text: 'קריאה בתורה, כדורסל וטיולים.' },
       study: {
         title: 'חיבורים',
         text: 'ספר פתוח, שני כיסאות ומחלוקת טובה. וכשיש מה לספר, אני כותב.',
-      },
-      living: {
-        title: 'משפחה',
-        text: 'בסוף הכדור נח בסלון, עם כולם.',
       },
     },
     portfolioLead: 'אתרים, אפליקציות וכלי פיתוח.',
@@ -112,6 +103,7 @@ export const ui = {
     offWork: {
       title: 'מחוץ לעבודה',
       torah: 'קריאה בתורה',
+      family: 'משפחה',
       basketball: 'כדורסל',
       trips: 'טיולים',
     },

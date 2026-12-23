@@ -63,17 +63,19 @@ export function followBall(house) {
     for (const element of spots) {
       const box = element.querySelector('svg').getBoundingClientRect();
       const scale = box.width / DRAWING_WIDTH;
-      const captionIsRight = box.left + box.right < origin.left + origin.right;
+      const isOnLeft = box.left + box.right < origin.left + origin.right;
       if (element.classList.contains('room')) rooms.push({ element, firstStop: points.length });
       for (const [x, y] of JSON.parse(element.dataset.stops)) {
-        const drawnX = x === 'side' ? (captionIsRight ? 618 : 22) : x;
+        let drawnX = x;
+        if (x === 'side') drawnX = isOnLeft ? 618 : 22;
+        if (x === 'wall') drawnX = isOnLeft ? 647 : -7;
         points.push([box.left - origin.left + drawnX * scale, box.top - origin.top + y * scale]);
       }
       hop = box.width * 0.12;
     }
 
     places = new Map(
-      Array.from(house.querySelectorAll('.roof > *, .floor > *, .shelf li'), (element) => [
+      Array.from(house.querySelectorAll('.roof > *, .floor > *, .shelf li, .off-work li'), (element) => [
         element,
         element.offsetLeft,
       ]),

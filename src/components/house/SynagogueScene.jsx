@@ -2,7 +2,7 @@ import { DoradHead } from './DoradHead.jsx';
 
 export function SynagogueScene() {
   return (
-    <svg viewBox="0 0 640 420" aria-hidden="true">
+    <svg viewBox="0 38 640 360" aria-hidden="true">
       <path d="M0 0h640v420H0z" fill="#23697f" />
       <path d="M0 350h640v70H0z" fill="#123f56" />
       {/* windows */}
