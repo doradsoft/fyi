@@ -1,7 +1,9 @@
 import { bio as bios } from '../data/bio.js';
 import { ContactRows } from '../components/ContactRows.jsx';
 import { LivingScene } from '../components/house/LivingScene.jsx';
+import { OffWork } from '../components/OffWork.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
+import { site } from '../data/site.js';
 import { useRouter } from '../lib/router.jsx';
 import { Typed, useText } from '../lib/typing.jsx';
 
@@ -12,7 +14,11 @@ export function BioPage() {
 
   return (
     <>
-      <PageHeader title={text.bio} lead={bio.headline} scene={LivingScene} />
+      <PageHeader title={text.bio} lead={bio.headline} scene={LivingScene}>
+        <a className="button" href={site.resume} download>
+          <Typed>{text.downloadResume}</Typed>
+        </a>
+      </PageHeader>
 
       <section className="band split" aria-labelledby="about">
         <h2 id="about"><Typed>{text.about}</Typed></h2>
@@ -23,15 +29,40 @@ export function BioPage() {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="focus">
-        <h2 id="focus"><Typed>{text.focus}</Typed></h2>
+      <section className="band split" aria-labelledby="experience">
+        <h2 id="experience">
+          <Typed>{text.experience}</Typed>
+        </h2>
+        <ol className="stack">
+          {bio.timeline.map((item) => (
+            <li key={item.period}>
+              <h3>
+                {item.role}, <bdi>{item.organization}</bdi>
+              </h3>
+              <p className="muted">{item.period}</p>
+              <ul className="points">
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <p className="muted">
+                <bdi>{item.stack}</bdi>
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="band" aria-labelledby="skills">
+        <h2 id="skills">
+          <Typed>{text.skills}</Typed>
+        </h2>
         <div className="columns">
-          {bio.capabilities.map((capability) => (
-            <article key={capability.title}>
-              <h3>{capability.title}</h3>
-              <p>{capability.description}</p>
+          {bio.skills.map((group) => (
+            <article key={group.title}>
+              <h3>{group.title}</h3>
               <ul>
-                {capability.skills.map((skill) => (
+                {group.items.map((skill) => (
                   <li key={skill}>
                     <bdi>{skill}</bdi>
                   </li>
@@ -42,19 +73,26 @@ export function BioPage() {
         </div>
       </section>
 
-      <section className="band split" aria-labelledby="experience">
-        <h2 id="experience"><Typed>{text.experience}</Typed></h2>
-        <ol className="stack">
-          {bio.timeline.map((item) => (
-            <li key={`${item.period}-${item.role}`}>
-              <h3>
-                {item.role}, <bdi>{item.organization}</bdi>
-              </h3>
-              <p className="muted">{item.period}</p>
-              <p>{item.summary}</p>
+      <section className="band split" aria-labelledby="education">
+        <h2 id="education">
+          <Typed>{text.education}</Typed>
+        </h2>
+        <ul className="stack">
+          {bio.education.map((item) => (
+            <li key={item.title}>
+              <h3>{item.title}</h3>
+              <p className="muted">{item.place}</p>
+              {item.note && <p>{item.note}</p>}
             </li>
           ))}
-        </ol>
+        </ul>
+      </section>
+
+      <section className="band" aria-labelledby="off-work">
+        <h2 id="off-work">
+          <Typed>{text.offWork.title}</Typed>
+        </h2>
+        <OffWork />
       </section>
 
       <section className="band split" aria-labelledby="questions">

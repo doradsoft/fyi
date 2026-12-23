@@ -570,9 +570,20 @@ h1 {
   line-height: 0.98;
 }
 
+.role {
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
 .roof-text .lead,
 .page-header .lead {
   margin: 20px 0 24px;
+}
+
+.roof-text .role + .lead {
+  margin-top: 6px;
 }
 
 .floor {
@@ -686,13 +697,15 @@ h1 {
   pointer-events: none;
 }
 
-/* Projects stand in niches; the ball passes behind them */
+/* Projects stand in niches; the ball falls in front of them */
 .shelf {
-  position: relative;
-  z-index: 6;
   margin-top: -14px;
   padding: 14px 14px 18px;
   background: var(--slab);
+}
+
+.shelf h2 {
+  margin: 14px 8px 18px;
 }
 
 .shelf ul {
@@ -743,6 +756,55 @@ h1 {
   margin-top: -4px;
 }
 
+.niches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+  padding: 14px;
+  background: var(--slab);
+}
+
+.niches li {
+  padding: 22px 12px 18px;
+  background: #1d5a72;
+  text-align: center;
+}
+
+.niches svg {
+  width: 100%;
+  max-width: 190px;
+  margin-inline: auto;
+  border-bottom: 7px solid var(--slab);
+}
+
+.niches h3 {
+  margin-top: 14px;
+}
+
+.points {
+  margin-block: 8px;
+  padding-inline-start: 1.1em;
+  list-style: disc;
+}
+
+.points li {
+  padding: 2px 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+}
+
+.button:hover {
+  background: var(--ink);
+}
+
 .ground {
   border-top: 14px solid var(--slab);
   background: var(--slab);
@@ -778,8 +840,17 @@ h1 {
     gap: 0;
   }
 
+  .site-header {
+    column-gap: 14px;
+  }
+
+  .nav {
+    gap: 13px;
+  }
+
   .nav a {
     white-space: nowrap;
+    font-size: 0.95rem;
   }
 
   .roof-text {
@@ -803,6 +874,19 @@ h1 {
 
   .floor + .floor {
     margin-top: 0;
+  }
+
+  .niches {
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .niches li {
+    padding: 14px 6px;
+  }
+
+  .niches h3 {
+    font-size: 1rem;
   }
 
   .shelf {
@@ -862,5 +946,19 @@ h1 {
 @keyframes turn {
   from {
     transform: scaleX(-1);
+  }
+}
+
+@media (max-width: 380px) {
+  .nav {
+    gap: 11px;
+  }
+
+  .nav a {
+    font-size: 0.88rem;
+  }
+
+  .toggle a {
+    padding-inline: 9px;
   }
 }

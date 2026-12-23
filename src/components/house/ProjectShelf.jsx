@@ -53,7 +53,10 @@ export function ProjectShelf() {
   const text = useText();
 
   return (
-    <section className="shelf" aria-label={text.portfolio}>
+    <section className="shelf" aria-labelledby="projects">
+      <h2 id="projects">
+        <Typed>{text.portfolio}</Typed>
+      </h2>
       <ul>
         {projects
           .filter((project) => objects[project.id])

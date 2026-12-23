@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { posts } from '../../data/posts.js';
+import { site } from '../../data/site.js';
 import { localize } from '../../lib/i18n.js';
 import { Link, useRouter } from '../../lib/router.jsx';
 import { Typed, useText } from '../../lib/typing.jsx';
@@ -63,15 +64,25 @@ export function House() {
               <Typed>{text.lastName}</Typed>
             </span>
           </h1>
+          <p className="role">
+            <Typed>{text.role}</Typed>
+          </p>
           <p className="lead">
             <Typed>{text.tagline}</Typed>
           </p>
+          <a className="button" href={site.resume} download>
+            <Typed>{text.downloadResume}</Typed>
+          </a>
         </div>
         <div data-stops="[[452,166],[192,176]]">
           <RoofScene />
         </div>
       </section>
-      <Room id="work" stops={[[366, 240]]} scene={<WorkScene />} />
+      <Room id="work" stops={[[366, 240]]} scene={<WorkScene />}>
+        <Link className="text-link" to="/bio/">
+          <Typed>{text.readBio}</Typed>
+        </Link>
+      </Room>
       <ProjectShelf />
       {/* The ball never touches the open scroll or the book: it goes around. */}
       <Room
@@ -115,11 +126,7 @@ export function House() {
           [592, 70],
           [528, 318],
         ]}
-      >
-        <Link className="text-link" to="/bio/">
-          <Typed>{text.readBio}</Typed>
-        </Link>
-      </Room>
+      />
       <svg className="trail" aria-hidden="true">
         <path />
       </svg>

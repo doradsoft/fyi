@@ -10,15 +10,17 @@ export const site = {
   author: {
     name: 'Dorad Levinshtein',
     alternateName: 'doradsoft',
-    role: 'Software Engineer',
+    role: 'Software Architect',
     email: 'doradsoft@gmail.com',
     github: 'https://github.com/doradsoft',
     linkedin: 'https://www.linkedin.com/in/dorad-levinshtein/',
   },
+  // A copy of the resume without the phone number: this repository is public.
+  resume: '/Dorad-Levinshtein-Resume.pdf',
   nav: [
     { key: 'home', path: '/' },
-    { key: 'portfolio', path: '/portfolio/' },
     { key: 'bio', path: '/bio/' },
+    { key: 'portfolio', path: '/portfolio/' },
     { key: 'blog', path: '/blog/' },
   ],
 };
