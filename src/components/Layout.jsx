@@ -47,7 +47,7 @@ export function Layout({ children }) {
 
       <footer className="site-footer">
         <p>
-          &copy; {new Date().getFullYear()} {text.firstName} {text.lastName}
+          {text.firstName} {text.lastName}
         </p>
         <div className="footer-links">
           <a href={`mailto:${site.author.email}`}>{text.email}</a>

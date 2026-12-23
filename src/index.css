@@ -237,14 +237,6 @@ input:focus-visible {
   padding: clamp(48px, 6vw, 88px) var(--side);
 }
 
-.section-title {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px 24px;
-  margin-bottom: clamp(20px, 3vw, 40px);
-}
-
 .row {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -318,36 +310,40 @@ input:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.contact-rows a {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+.contact {
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px clamp(28px, 5vw, 72px);
-  padding: 20px 0;
-  border-top: 1px solid var(--line);
+  gap: 12px 40px;
+  padding-block: 32px;
+}
+
+.contact h2 {
+  font-size: 1.5rem;
+}
+
+.contact-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+}
+
+.contact-rows a {
+  display: inline-block;
+  padding-block: 8px;
 }
 
 .contact-rows span {
+  margin-inline-end: 8px;
   color: var(--muted);
 }
 
 .contact-rows strong {
-  font-size: clamp(1.35rem, 3vw, 2.4rem);
   font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
 }
 
-.contact-rows a:hover {
-  background: var(--accent);
-  box-shadow: 0 0 0 100vmax var(--accent);
-  clip-path: inset(0 -100vmax);
-  color: var(--on-accent);
-}
-
-.contact-rows a:hover span {
-  color: inherit;
+.contact-rows a:hover strong {
+  color: var(--accent);
 }
 
 .filter-bar {
@@ -830,7 +826,6 @@ h1 {
   .split,
   .row,
   .article-body,
-  .contact-rows a,
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }

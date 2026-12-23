@@ -1,11 +1,10 @@
 export const bio = {
   en: {
-    headline: 'Software architect by day. Hebrew-first apps by night.',
+    headline: 'Software architect at Synopsys.',
     summary:
-      'Dorad Levinshtein (doradsoft) is a software architect at Synopsys who also builds Hebrew-first websites, apps and developer tools, including Ulpan, HTML Flip Book and contributions to Bible on Site.',
+      'Dorad Levinshtein (doradsoft) is a software architect at Synopsys who also builds websites, apps and developer tools, including Ulpan, HTML Flip Book and contributions to Bible on Site.',
     paragraphs: [
       'An experienced software engineer who adapts to what the organization needs and to what makes each role unique. Father of three sweet children.',
-      'Much of what I build after work begins with Hebrew, so it has to work from right to left: a Bible website and app, offline learning games, a book that turns its pages in either direction, and a tool that rescues text typed with the wrong keyboard layout.',
     ],
     timeline: [
       {
@@ -86,12 +85,11 @@ export const bio = {
     ],
   },
   he: {
-    headline: 'ביום ארכיטקט תוכנה. בלילה אפליקציות שמתחילות בעברית.',
+    headline: 'ארכיטקט תוכנה ב־Synopsys.',
     summary:
-      'דורעד לוינשטיין (doradsoft), ארכיטקט תוכנה ב־Synopsys, בונה גם אתרים, אפליקציות וכלי פיתוח שמתחילים בעברית, בהם אולפן, HTML Flip Book ותרומה לפרויקט תנך על הפרק.',
+      'דורעד לוינשטיין (doradsoft), ארכיטקט תוכנה ב־Synopsys, בונה גם אתרים, אפליקציות וכלי פיתוח, בהם אולפן, HTML Flip Book ותרומה לפרויקט תנך על הפרק.',
     paragraphs: [
       'מהנדס תוכנה מנוסה, שמתאים את עצמו לצרכים של הארגון ולמה שמייחד כל תפקיד. אבא לשלושה ילדים מתוקים.',
-      'הרבה ממה שאני בונה אחרי העבודה מתחיל בעברית, ולכן חייב לעבוד מימין לשמאל: אתר ואפליקציה לתנ״ך, משחקי למידה בלי אינטרנט, ספר שמדפדף לשני הכיוונים, וכלי שמציל טקסט שהוקלד בפריסת מקלדת לא נכונה.',
     ],
     timeline: [
       {

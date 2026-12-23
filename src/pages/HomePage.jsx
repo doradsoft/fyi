@@ -9,12 +9,10 @@ export function HomePage() {
     <>
       <House />
       <div className="ground">
-        <section className="band" aria-labelledby="contact">
-          <div className="section-title">
-            <h2 id="contact">
-              <Typed>{text.contact}</Typed>
-            </h2>
-          </div>
+        <section className="band contact" aria-labelledby="contact">
+          <h2 id="contact">
+            <Typed>{text.contact}</Typed>
+          </h2>
           <ContactRows />
         </section>
       </div>

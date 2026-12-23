@@ -107,7 +107,7 @@ export function BioPage() {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="bio-contact">
+      <section className="band contact" aria-labelledby="bio-contact">
         <h2 id="bio-contact"><Typed>{text.contact}</Typed></h2>
         <ContactRows />
       </section>
