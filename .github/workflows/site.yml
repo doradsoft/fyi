@@ -1,0 +1,111 @@
+name: Site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Check that both languages were built
+        run: |
+          for page in index.html he/index.html bio/index.html he/bio/index.html 404.html sitemap.xml; do
+            test -s "dist/$page" || { echo "::error::dist/$page is missing"; exit 1; }
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Never interrupt a deployment that has started.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    permissions:
+      contents: write # Creates the release that the server downloads
+      id-token: write # Signs in to AWS without stored keys
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE: site-${{ github.run_number }}.${{ github.run_attempt }}
+      AWS_ROLE: arn:aws:iam::250598594267:role/GitHubActionsFyiDeployRole
+      AWS_REGION: il-central-1
+      INSTANCE_ID: i-08117e8ef70db4ded
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist
+
+      # Before the release, so that a refused sign-in leaves nothing behind.
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Publish the release
+        run: |
+          echo "$RELEASE" > dist/release.txt
+          tar -czf site.tar.gz -C dist .
+          gh release create "$RELEASE" site.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "$RELEASE" --notes "The site as built from $GITHUB_SHA."
+
+      - name: Install it on the server
+        run: |
+          sha256=$(sha256sum site.tar.gz | cut -d' ' -f1)
+          command=$(aws ssm send-command \
+            --document-name fyi-deploy --document-version '$LATEST' \
+            --instance-ids "$INSTANCE_ID" --timeout-seconds 60 \
+            --parameters "Release=$RELEASE,Sha256=$sha256" \
+            --query Command.CommandId --output text)
+
+          status=Pending
+          for _ in $(seq 60); do
+            sleep 5
+            status=$(aws ssm get-command-invocation --command-id "$command" \
+              --instance-id "$INSTANCE_ID" --query Status --output text || echo Pending)
+            case "$status" in Pending|InProgress|Delayed) ;; *) break ;; esac
+          done
+
+          aws ssm get-command-invocation --command-id "$command" --instance-id "$INSTANCE_ID" \
+            --query '[StandardOutputContent,StandardErrorContent]' --output text
+          echo "Server reported: $status"
+          test "$status" = Success
+
+      - name: Check the live site
+        run: |
+          for _ in $(seq 12); do
+            live=$(curl -fsS --max-time 15 https://dorad.fyi/release.txt || true)
+            if [ "$live" = "$RELEASE" ]; then
+              curl -fsS --max-time 15 -o /dev/null https://dorad.fyi/
+              curl -fsS --max-time 15 -o /dev/null https://dorad.fyi/he/
+              echo "https://dorad.fyi is on $RELEASE"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::https://dorad.fyi reports '$live', expected '$RELEASE'"
+          exit 1

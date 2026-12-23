@@ -39,6 +39,10 @@ To set your canonical domain for `sitemap.xml`, `robots.txt`, `rss.xml`, `llms.t
 VITE_SITE_URL=https://your-domain.com npm run build
 ```
 
+## Deployment
+
+Merging to `main` builds the site and deploys it to https://dorad.fyi. See [infra/aws](infra/aws/README.md).
+
 ## Customizing Content
 
 Every entry has an `en` and a `he` version side by side.

@@ -1,0 +1,195 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Lets GitHub Actions deploy doradsoft/fyi to the dorad-web EC2 instance.
+
+# Create or update this stack (see README.md) before merging a change to it.
+# The GitHub OIDC provider already exists in the account and is shared.
+
+Parameters:
+  InstanceId:
+    Type: String
+    Default: i-08117e8ef70db4ded
+  GitHubSubject:
+    Type: String
+    # This repository uses immutable OIDC subjects, which carry the owner and
+    # repository ids.
+    Default: repo:doradsoft@5598420/fyi@1508411990:ref:refs/heads/main
+
+Resources:
+  # Assumed by the workflow. It can run one document on one instance.
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: GitHubActionsFyiDeployRole
+      Description: Deploys dorad.fyi from the main branch of doradsoft/fyi
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref GitHubSubject
+      Policies:
+        - PolicyName: deploy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: ssm:SendCommand
+                Resource:
+                  - !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:document/${DeployDocument}
+                  - !Sub arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${InstanceId}
+              # This action has no resource-level scope.
+              - Effect: Allow
+                Action: ssm:GetCommandInvocation
+                Resource: "*"
+
+  # Attached to the instance so that it can receive commands. The AWS managed
+  # policy AmazonSSMManagedInstanceCore is avoided on purpose: it can also read
+  # every SSM parameter in the account, including those of other projects.
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: dorad-web-instance
+      Description: Lets the dorad-web instance receive SSM commands
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: receive-commands
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ssm:UpdateInstanceInformation
+                  - ssm:ListAssociations
+                  - ssm:ListInstanceAssociations
+                  - ec2messages:AcknowledgeMessage
+                  - ec2messages:DeleteMessage
+                  - ec2messages:FailMessage
+                  - ec2messages:GetEndpoint
+                  - ec2messages:GetMessages
+                  - ec2messages:SendReply
+                  - ssmmessages:CreateControlChannel
+                  - ssmmessages:CreateDataChannel
+                  - ssmmessages:OpenControlChannel
+                  - ssmmessages:OpenDataChannel
+                Resource: "*"
+
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: dorad-web-instance
+      Roles:
+        - !Ref InstanceRole
+
+  # Everything the workflow can do on the server. The parameters are limited to
+  # a release name and a checksum, so the role cannot run other commands.
+  DeployDocument:
+    Type: AWS::SSM::Document
+    Properties:
+      Name: fyi-deploy
+      DocumentType: Command
+      TargetType: /AWS::EC2::Instance
+      UpdateMethod: NewVersion
+      Content:
+        schemaVersion: "2.2"
+        description: Installs a release of doradsoft/fyi as https://dorad.fyi
+        parameters:
+          Release:
+            type: String
+            description: GitHub release to install
+            allowedPattern: "^site-[0-9]{1,9}[.][0-9]{1,4}$"
+          Sha256:
+            type: String
+            description: SHA-256 of the site.tar.gz file in that release
+            allowedPattern: "^[0-9a-f]{64}$"
+        mainSteps:
+          - action: aws:runShellScript
+            name: install
+            inputs:
+              timeoutSeconds: "240"
+              runCommand:
+                - |
+                  #!/bin/bash
+                  set -euo pipefail
+
+                  release='{{ Release }}'
+                  sha256='{{ Sha256 }}'
+                  live=/var/www/dorad.fyi
+                  releases=/var/www/dorad.fyi-releases
+                  new="$releases/$release"
+
+                  exec 9>/run/lock/fyi-deploy.lock
+                  flock -w 60 9
+
+                  archive=$(mktemp)
+                  trap 'rm -rf "$archive" "$new.tmp"' EXIT
+                  curl -fsSL --retry 5 --max-time 120 -o "$archive" \
+                    "https://github.com/doradsoft/fyi/releases/download/$release/site.tar.gz"
+                  echo "$sha256  $archive" | sha256sum -c --quiet -
+
+                  rm -rf "$new.tmp"
+                  mkdir -p "$new.tmp"
+                  tar -xzf "$archive" -C "$new.tmp" --no-same-owner
+                  test -s "$new.tmp/index.html"
+                  test "$(cat "$new.tmp/release.txt")" = "$release"
+                  chown -R ec2-user:nginx "$new.tmp"
+                  chmod -R u=rwX,go=rX "$new.tmp"
+                  touch "$new.tmp"
+
+                  # The first run turns the original folder into a release, so
+                  # that later runs only have to move a link.
+                  if [ ! -L "$live" ]; then
+                    mv "$live" "$releases/original"
+                    ln -s "$releases/original" "$live"
+                  fi
+                  previous=$(readlink -f "$live")
+                  if [ "$previous" = "$new" ]; then
+                    echo "$release is already live"
+                    exit 0
+                  fi
+
+                  point_to() {
+                    ln -sfn "$1" "$live.next"
+                    mv -Tf "$live.next" "$live"
+                  }
+                  answers() {
+                    curl -fsS --max-time 10 --resolve dorad.fyi:443:127.0.0.1 "https://dorad.fyi/$1"
+                  }
+
+                  rm -rf "$new"
+                  mv "$new.tmp" "$new"
+                  point_to "$new"
+
+                  for _ in 1 2 3 4 5; do
+                    if [ "$(answers release.txt)" = "$release" ] && answers '' > /dev/null; then
+                      echo "$release is live"
+                      # Keep the three newest releases for a quick way back.
+                      ls -1dt "$releases"/*/ | tail -n +4 | while read -r old; do
+                        old=${old%/}
+                        if [ "$old" != "$new" ] && [ "$old" != "$previous" ]; then rm -rf "$old"; fi
+                      done
+                      exit 0
+                    fi
+                    sleep 2
+                  done
+
+                  point_to "$previous"
+                  echo "$release did not answer; went back to $(basename "$previous")" >&2
+                  exit 1
+
+Outputs:
+  DeployRoleArn:
+    Value: !GetAtt DeployRole.Arn
+  InstanceProfileName:
+    Value: !Ref InstanceProfile
