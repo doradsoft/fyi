@@ -82,12 +82,12 @@ export const projects = [
     en: {
       title: 'Deep Pack',
       kind: 'Command-line tool',
-      summary: 'Resolves and downloads an npm package together with everything it depends on.',
+      summary: 'Packs an npm package together with everything it depends on, so it can be installed on an air-gapped network.',
     },
     he: {
       title: 'Deep Pack',
       kind: 'כלי שורת פקודה',
-      summary: 'מאתר ומוריד חבילת npm יחד עם כל מה שהיא תלויה בו.',
+      summary: 'אורז חבילת npm יחד עם כל מה שהיא תלויה בו, להתקנה ברשת מנותקת מהאינטרנט (air-gapped).',
     },
   },
   {

@@ -1,4 +1,5 @@
 import { DoradHead } from './DoradHead.jsx';
+import { Neck } from './People.jsx';
 
 export function WorkScene() {
   return (
@@ -43,7 +44,7 @@ export function WorkScene() {
       <path d="M212 236q-10 50 2 92h54" stroke="#0f3a50" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
       <path d="M264 238l30 42 60-22" stroke="var(--skin)" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
       <path d="M264 236l20 32" stroke="#6bcdb2" strokeWidth="24" strokeLinecap="round"/>
-      <path d="M256 196h20v28h-20z" fill="var(--skin-shade)"/>
+      <Neck head={[270, 186]} collar={[262, 214]} />
       <DoradHead x={272} y={176} />
       <path className="dark" d="M0 0h640v420H0z" fill="#0b2941"/>
       <path className="glow" d="M388 236l-120 184h330l-44-184z" fill="#bff3e6" fillOpacity=".13"/>

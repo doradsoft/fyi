@@ -1,4 +1,5 @@
 import { DoradHead } from './DoradHead.jsx';
+import { Neck } from './People.jsx';
 
 export function RoofScene() {
   return (
@@ -34,7 +35,7 @@ export function RoofScene() {
       <path d="M458 252q28-22 56 0l4 104q-32 12-62 0z" fill="#7fdcc0"/>
       <path d="M494 242q12 2 20 10l4 104q-10 4-20 5z" fill="#56b9a4"/>
       <path d="M500 262l-34-30-14-50" stroke="var(--skin)" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-      <path d="M478 226h18v26h-18z" fill="var(--skin-shade)"/>
+      <Neck head={[484, 212]} collar={[487, 244]} />
       <DoradHead x={484} y={204} facing="left" />
       <path d="M0 456h640v14H0z" fill="#0a2438"/>
       <path d="M0 456h640" stroke="#7fdcc0" strokeWidth="3" opacity=".5"/>

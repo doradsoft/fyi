@@ -1,4 +1,5 @@
 import { DoradHead } from './DoradHead.jsx';
+import { Neck } from './People.jsx';
 
 // The family is drawn faceless on purpose, so nobody can be recognised.
 function Family() {
@@ -14,12 +15,12 @@ function Family() {
       />
       <path d="M268 246q-6-76 14-86 18-7 36 0 18 10 14 86z" fill="#7fdcc0" />
       <path d="M268 246q-6-76 14-86-4 40 2 86z" fill="#56b9a4" />
-      <path d="M290 142h20v24h-20z" fill="var(--skin-shade)" />
+      <Neck head={[299, 130]} collar={[299, 158]} />
       <DoradHead x={300} y={118} />
       {/* parent with a mint head scarf */}
       <path d="M436 300l12-72h66l14 72z" fill="#1f56a6" />
       <path d="M448 240q-6-70 14-78 18-7 34 0 18 8 16 78z" fill="#2a6fd0" />
-      <path d="M470 142h18v24h-18z" fill="var(--skin-shade)" />
+      <Neck head={[478, 132]} collar={[478, 160]} />
       <ellipse cx="478" cy="122" rx="24" ry="28" fill="var(--skin)" />
       <path d="M498 126l22 30-14 2-6 14-14-34z" fill="#56b9a4" />
       <path d="M452 114q-2-30 28-32 32 0 30 34-1 20-14 28-2-22-12-30-12-6-32 0z" fill="#a8ecd8" />

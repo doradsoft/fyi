@@ -1,4 +1,5 @@
 import { DoradHead } from './DoradHead.jsx';
+import { Face, Neck } from './People.jsx';
 import { Shelves } from './Shelves.jsx';
 
 export function StudyScene() {
@@ -17,11 +18,12 @@ export function StudyScene() {
       <path d="M146 312h58l4 72" stroke="#0c2f49" strokeWidth="27" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
       <path d="M116 322q-8-94 28-106 34-4 42 34l4 72z" fill="#eaf6f3"/>
       <path d="M116 322q-8-94 28-106-8 44-2 106z" fill="#bcdcdc"/>
-      <path d="M164 188h20v32h-20z" fill="#b97e5a"/>
+      <Neck head={[180, 184]} collar={[166, 214]} fill="#b97e5a" />
       <ellipse cx="182" cy="172" rx="27" ry="30" fill="#cf9670"/>
       <path d="M200 152q-22-18-42-2-10 16-6 38 10 0 12-16 6 2 10-8 16 0 26-12z" fill="#3a2c2c"/>
       <path d="M190 142q-26-10-36 16l7 5q8-16 29-21z" fill="#0f3350"/>
       <path d="M160 188q4 30 26 30 22-2 22-30-10 8-22 6-14 2-26-6z" fill="#3a2c2c"/>
+      <Face x={182} y={170} turn={6} />
       <path d="M160 238l40 36 50-14" stroke="#eaf6f3" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
       <circle cx="256" cy="258" r="10" fill="#cf9670"/>
       {/* right */}
@@ -29,7 +31,7 @@ export function StudyScene() {
       <path d="M494 312h-58l-4 72" stroke="#0c2f49" strokeWidth="27" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
       <path d="M524 322q8-94-28-106-34-4-42 34l-4 72z" fill="#7fdcc0"/>
       <path d="M524 322q8-94-28-106 8 44 2 106z" fill="#56b9a4"/>
-      <path d="M456 188h20v32h-20z" fill="var(--skin-shade)"/>
+      <Neck head={[460, 184]} collar={[474, 214]} />
       <DoradHead x={458} y={172} facing="left" />
       <path d="M480 238l-34 26-26-44" stroke="#7fdcc0" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
       <circle cx="416" cy="212" r="10" fill="var(--skin)"/>

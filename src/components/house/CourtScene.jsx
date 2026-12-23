@@ -1,4 +1,5 @@
 import { DoradHead } from './DoradHead.jsx';
+import { Neck } from './People.jsx';
 
 // The ball itself is not drawn here: it lands under the hand at (300, 262).
 export function CourtScene() {
@@ -22,7 +23,7 @@ export function CourtScene() {
       <path d="M336 328h30M400 328h30" stroke="#fff" strokeWidth="13" strokeLinecap="round" />
       <path d="M424 240q10-82-18-100-18-8-34 2-16 16-10 98z" fill="#7fdcc0" />
       <path d="M424 240q10-82-18-100 4 50-2 100z" fill="#56b9a4" />
-      <path d="M372 124h18v24h-18z" fill="var(--skin-shade)" />
+      <Neck head={[380, 108]} collar={[390, 140]} />
       <DoradHead x={378} y={96} facing="left" />
       <path d="M386 164l-46 28-34 24" stroke="var(--skin)" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       <path d="M386 162l-28 18" stroke="#6bcdb2" strokeWidth="22" strokeLinecap="round" />

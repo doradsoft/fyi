@@ -1,4 +1,5 @@
 import { DoradHead } from './DoradHead.jsx';
+import { Neck } from './People.jsx';
 
 export function SynagogueScene() {
   return (
@@ -46,7 +47,7 @@ export function SynagogueScene() {
           stroke="#eef8f6"
           strokeWidth="3"
         />
-        <path d="M332 196h20v28h-20z" fill="var(--skin-shade)" />
+        <Neck head={[344, 186]} collar={[342, 220]} />
         <DoradHead x={346} y={174} />
         <path d="M316 226q26 16 54 0l6 18q-34 16-66 0z" fill="#1f56a6" />
         {/* bimah and scroll */}

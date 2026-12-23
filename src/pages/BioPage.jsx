@@ -1,6 +1,6 @@
 import { bio as bios } from '../data/bio.js';
 import { ContactRows } from '../components/ContactRows.jsx';
-import { LivingScene } from '../components/house/LivingScene.jsx';
+import { TeamScene } from '../components/house/TeamScene.jsx';
 import { OffWork } from '../components/OffWork.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { site } from '../data/site.js';
@@ -14,7 +14,7 @@ export function BioPage() {
 
   return (
     <>
-      <PageHeader title={text.bio} lead={bio.headline} scene={LivingScene}>
+      <PageHeader title={text.bio} lead={bio.headline} scene={TeamScene}>
         <a className="button" href={site.resume} download>
           <Typed>{text.downloadResume}</Typed>
         </a>

@@ -1,4 +1,5 @@
 import { DoradHead } from './DoradHead.jsx';
+import { Neck } from './People.jsx';
 
 export function TripScene() {
   return (
@@ -30,7 +31,7 @@ export function TripScene() {
       <path d="M288 244q-8-84 16-100 18-8 34 2 18 14 12 98z" fill="#eaf6f3" />
       <path d="M288 244q-8-84 16-100-4 50 2 100z" fill="#bcdcdc" />
       <path d="M300 146q22 30 8 64" stroke="#d8702a" strokeWidth="7" fill="none" />
-      <path d="M314 126h18v24h-18z" fill="var(--skin-shade)" />
+      <Neck head={[324, 110]} collar={[314, 142]} />
       <DoradHead x={326} y={98} />
       <path d="M400 168l-8 156" stroke="#8a5a3c" strokeWidth="6" strokeLinecap="round" />
       <path d="M328 168l26 38 40-10" stroke="#d9ecea" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" fill="none" />
