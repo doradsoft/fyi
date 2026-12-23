@@ -34,11 +34,6 @@ export const bio = {
     ],
     faqs: [
       {
-        question: 'What are all the numbers?',
-        answer:
-          'Levenshtein distance is named after Vladimir Levenshtein. It counts the fewest single-letter edits that turn one word into another. From Levenshtein to Levinshtein, that is one. The small numbers in the menu count the edits from this page’s title to the next.',
-      },
-      {
         question: 'How can I contact Dorad Levinshtein?',
         answer:
           'By email at doradsoft@gmail.com, on GitHub at github.com/doradsoft, or on LinkedIn at linkedin.com/in/dorad-levinshtein.',
@@ -84,11 +79,6 @@ export const bio = {
       },
     ],
     faqs: [
-      {
-        question: 'מה כל המספרים האלה?',
-        answer:
-          'מרחק לוינשטיין קרוי על שם ולדימיר לוינשטיין. הוא סופר את מספר השינויים הקטן ביותר, אות אחר אות, שהופך מילה אחת לאחרת. באנגלית יש בינינו אות אחת: Levenshtein ו־Levinshtein. המספרים הקטנים בתפריט סופרים את השינויים מכותרת הדף הזה לכותרת הבאה.',
-      },
       {
         question: 'איך יוצרים קשר?',
         answer:

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { getAllProjectTags, projects } from '../data/projects.js';
+import { WorkScene } from '../components/house/WorkScene.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { ProjectList } from '../components/ProjectList.jsx';
 import { TagFilter } from '../components/TagFilter.jsx';
@@ -13,7 +14,7 @@ export function PortfolioPage() {
 
   return (
     <>
-      <PageHeader title={text.portfolio} lead={text.portfolioLead} />
+      <PageHeader title={text.portfolio} lead={text.portfolioLead} scene={WorkScene} />
       <section className="band" aria-label={text.portfolio}>
         <TagFilter
           label={text.filterProjects}

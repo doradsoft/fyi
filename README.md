@@ -13,7 +13,7 @@ Personal site for **Dorad Levinshtein**, built with [Vite](https://vite.dev/), [
   - `llms.txt`
 - **Performance & accessibility**: one self-hosted, preloaded variable font (Rubik, 45 kB for Latin and Hebrew), inline SVG favicon, skip link, `:focus-visible` outlines, semantic landmarks, and small client hydration bundle.
 - **English and Hebrew**: every page is prerendered in both languages, with Hebrew under `/he/`, right-to-left layout and `hreflang` links. Switching language briefly shows the text as if typed in the wrong keyboard layout (`src/lib/typing.jsx`).
-- **Distance maps**: titles are drawn as real Levenshtein tables (`src/lib/distance.js`, `src/components/DistanceMap.jsx`). On the home page visitors can measure their own name.
+- **The house**: the home page is a house in cross-section (`src/components/house/`). A basketball follows the scroll from room to room and lights each one (`ball.js`). Switching language slides the rooms to their mirrored side while the ball is passed across (`switch.js`). How Dorad looks in every room is set in `DoradHead.jsx`.
 - **Bio, Portfolio & Blog**:
   - Bio with focus areas, timeline, and structured FAQ
   - Portfolio with tag filtering (shown from eight entries up), highlights, and repo/live links

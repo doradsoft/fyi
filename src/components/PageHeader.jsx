@@ -1,25 +1,19 @@
-import { site } from '../data/site.js';
-import { getDistance } from '../lib/distance.js';
-import { useRouter } from '../lib/router.jsx';
-import { Typed, useText } from '../lib/typing.jsx';
-import { DistanceMap } from './DistanceMap.jsx';
+import { Typed } from '../lib/typing.jsx';
 
-// The title of the page, measured from the page the visitor came from.
-export function PageHeader({ title, lead }) {
-  const { previousRoute } = useRouter();
-  const text = useText();
-  const matches = site.nav.filter((item) => previousRoute.startsWith(item.path));
-  const previousTitle = text[(matches.at(-1) ?? site.nav[0]).key];
-  const from = previousTitle === title ? text.home : previousTitle;
-
+export function PageHeader({ title, lead, scene: Scene, isDark = false, children }) {
   return (
     <header className="page-header">
-      <DistanceMap key={title} from={from} to={title} />
-      <div className="page-intro">
+      <div>
+        <h1>
+          <Typed>{title}</Typed>
+        </h1>
         <p className="lead">
           <Typed>{lead}</Typed>
         </p>
-        <p className="muted">{text.fromTo(from, title, getDistance(from, title))}</p>
+        {children}
+      </div>
+      <div className={isDark ? 'room' : 'room is-lit'}>
+        <Scene />
       </div>
     </header>
   );

@@ -3,7 +3,7 @@ import { ui } from '../data/ui.js';
 import { switchLayout } from './keyboard.js';
 import { useRouter } from './router.jsx';
 
-const STEPS = 16;
+const STEPS = 22;
 const STEP_MS = 45;
 
 const TypingContext = createContext(1);

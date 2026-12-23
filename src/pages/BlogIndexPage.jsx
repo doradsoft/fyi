@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { getAllPostTags, posts } from '../data/posts.js';
+import { StudyScene } from '../components/house/StudyScene.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { PostList } from '../components/PostList.jsx';
 import { TagFilter } from '../components/TagFilter.jsx';
@@ -13,7 +14,7 @@ export function BlogIndexPage() {
 
   return (
     <>
-      <PageHeader title={text.blog} lead={text.blogLead} />
+      <PageHeader title={text.blog} lead={text.blogLead} scene={StudyScene} />
       <section className="band" aria-label={text.blog}>
         <TagFilter
           label={text.filterPosts}

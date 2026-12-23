@@ -7,18 +7,13 @@ const RouterContext = createContext(null);
 export function RouterProvider({ initialPath, children }) {
   const [location, setLocation] = useState(() => {
     const path = initialPath || (typeof window !== 'undefined' ? window.location.pathname : '/');
-    return { path: normalizePath(path), previousRoute: '/', languageSwitches: 0 };
+    return { path: normalizePath(path), languageSwitches: 0 };
   });
 
   const goTo = (next) => {
     setLocation((current) => {
-      const from = splitPath(current.path);
-      const to = splitPath(next);
-      return {
-        path: next,
-        previousRoute: from.route === to.route ? current.previousRoute : from.route,
-        languageSwitches: current.languageSwitches + (from.lang === to.lang ? 0 : 1),
-      };
+      const isSwitch = splitPath(current.path).lang !== splitPath(next).lang;
+      return { path: next, languageSwitches: current.languageSwitches + (isSwitch ? 1 : 0) };
     });
     applyClientMeta(next);
   };

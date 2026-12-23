@@ -116,7 +116,7 @@ function buildLlmsTxt(site, bio, projects, posts, absoluteUrl) {
     '## Pages',
     `- [Home](${absoluteUrl('/')}): Overview, contact links, featured portfolio, and latest writing.`,
     `- [Bio](${absoluteUrl('/bio/')}): Biography, focus areas, experience timeline, and FAQ.`,
-    `- [Portfolio](${absoluteUrl('/portfolio/')}): Selected software engineering projects.`,
+    `- [Projects](${absoluteUrl('/portfolio/')}): Selected software engineering projects.`,
     `- [Blog](${absoluteUrl('/blog/')}): Articles and notes.`,
     '',
     `Every page is also available in Hebrew under ${absoluteUrl('/he/')}.`,

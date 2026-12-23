@@ -100,12 +100,12 @@ export const projects = [
       title: 'dorad.fyi',
       kind: 'This site',
       summary:
-        'Every page is ready-made HTML in both languages, and the heat maps are real Levenshtein tables, worked out as you type.',
+        'A house in cross-section, with a basketball that falls from room to room as you scroll. Every page is ready-made HTML in both languages.',
     },
     he: {
       title: 'dorad.fyi',
       kind: 'האתר הזה',
-      summary: 'כל דף הוא HTML מוכן מראש בשתי השפות, ומפות החום הן טבלאות לוינשטיין אמיתיות שמחושבות תוך כדי הקלדה.',
+      summary: 'בית בחתך, וכדורסל שנופל מחדר לחדר עם הגלילה. כל דף הוא HTML מוכן מראש בשתי השפות.',
     },
   },
 ];

@@ -1,5 +1,4 @@
 import { site } from '../data/site.js';
-import { getDistance } from '../lib/distance.js';
 import { languages } from '../lib/i18n.js';
 import { Link, useRouter } from '../lib/router.jsx';
 import { Typed, useText } from '../lib/typing.jsx';
@@ -9,10 +8,9 @@ export function Layout({ children }) {
   const text = useText();
 
   const isActive = (path) => (path === '/' ? route === '/' : route.startsWith(path));
-  const current = site.nav.find((item) => isActive(item.path));
 
   return (
-    <div className="page">
+    <div className={route === '/' ? 'page page-home' : 'page'}>
       <a className="skip-link" href="#main-content">
         {text.skip}
       </a>
@@ -26,9 +24,6 @@ export function Layout({ children }) {
               aria-current={isActive(item.path) ? 'page' : undefined}
             >
               <Typed>{text[item.key]}</Typed>
-              {current && current !== item && (
-                <sup aria-hidden="true">{getDistance(text[current.key], text[item.key])}</sup>
-              )}
             </Link>
           ))}
         </nav>

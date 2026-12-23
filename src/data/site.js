@@ -17,8 +17,8 @@ export const site = {
   },
   nav: [
     { key: 'home', path: '/' },
-    { key: 'bio', path: '/bio/' },
     { key: 'portfolio', path: '/portfolio/' },
+    { key: 'bio', path: '/bio/' },
     { key: 'blog', path: '/blog/' },
   ],
 };
