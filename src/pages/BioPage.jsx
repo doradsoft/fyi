@@ -7,6 +7,24 @@ import { site } from '../data/site.js';
 import { useRouter } from '../lib/router.jsx';
 import { Typed, useText } from '../lib/typing.jsx';
 
+function Points({ points }) {
+  return (
+    <ul className="points">
+      {points.map((point) => (
+        <li key={point.text ?? point}>
+          {point.url ? (
+            <a className="text-link" href={point.url} target="_blank" rel="noreferrer">
+              {point.text}
+            </a>
+          ) : (
+            point
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function BioPage() {
   const { lang } = useRouter();
   const text = useText();
@@ -45,11 +63,18 @@ export function BioPage() {
                   <p className="muted">{item.period}</p>
                 </div>
               </div>
-              <ul className="points">
-                {item.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              <Points points={item.points} />
+              {item.roles && (
+                <ol className="sub-roles">
+                  {item.roles.map((role) => (
+                    <li key={role.duration}>
+                      <h4>{role.title}</h4>
+                      <p className="muted">{role.duration}</p>
+                      <Points points={role.points} />
+                    </li>
+                  ))}
+                </ol>
+              )}
               <p className="muted">
                 <bdi>{item.stack}</bdi>
               </p>

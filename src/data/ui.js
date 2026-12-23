@@ -18,7 +18,7 @@ export const ui = {
     rooms: {
       work: {
         title: 'CV',
-        text: 'Four roles in more than ten years. In each one I adapt to what the organization needs and to what makes the role unique.',
+        text: 'Six roles in more than ten years. In each one I adapt to what the organization needs and to what makes the role unique.',
       },
       study: {
         title: 'Writing',
@@ -81,7 +81,7 @@ export const ui = {
     rooms: {
       work: {
         title: 'קורות חיים',
-        text: 'ארבעה תפקידים ביותר מעשר שנים. בכל אחד אני מתאים את עצמי לצרכים של הארגון ולמה שמייחד את התפקיד.',
+        text: 'שישה תפקידים ביותר מעשר שנים. בכל אחד אני מתאים את עצמי לצרכים של הארגון ולמה שמייחד את התפקיד.',
       },
       study: {
         title: 'חיבורים',

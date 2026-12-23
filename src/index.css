@@ -824,6 +824,21 @@ h1 {
   padding: 2px 0;
 }
 
+.sub-roles {
+  display: grid;
+  gap: 18px;
+  margin-block: 16px 14px;
+  margin-inline-start: 27px;
+  padding-inline-start: 26px;
+  border-inline-start: 2px solid var(--accent);
+}
+
+.sub-roles h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
 .button {
   display: inline-block;
   padding: 12px 20px;

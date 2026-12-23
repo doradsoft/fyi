@@ -45,12 +45,38 @@ export const bio = {
         role: 'Full Stack Developer',
         organization: 'J6 & Cyber Defense Directorate, IDF',
         logo: '/logos/idf-j6.png',
-        points: [
-          'Designed and developed user notifications, a database cache, monitoring infrastructure, a software provisioning client and interfaces to external systems.',
-          'Wrote shared developer tools: a linter, a date and time library and the npm package Deep Pack.',
-          'Gave technological support to hundreds of developers.',
+        points: ['Gave technological support to hundreds of developers.'],
+        roles: [
+          {
+            title: 'Senior Full Stack ABAP Developer',
+            duration: '1 year',
+            points: [
+              'Database cache, logging and monitoring infrastructure (cron, Splunk), and a linter.',
+              {
+                text: 'Deep Pack, an npm package for air-gapped networks.',
+                url: 'https://github.com/tar-erpedia/deep-pack',
+              },
+              'Trained new employees and ran the technology service desk.',
+            ],
+          },
+          {
+            title: 'Senior Full Stack ABAP Developer',
+            duration: '2 years',
+            points: [
+              'User notifications, a database trigger mechanism and a date and time library.',
+              'Infrastructure for interfaces with multiple external systems.',
+            ],
+          },
+          {
+            title: 'Junior Full Stack ABAP Developer',
+            duration: '4 years',
+            points: [
+              'A software provisioning client (C#, .NET) and an FTP client.',
+              'A synchronization interface with a legacy system.',
+            ],
+          },
         ],
-        stack: 'C#, .NET, Node.js, Splunk',
+        stack: 'ABAP, C#, .NET, Node.js, Splunk',
       },
     ],
     skills: [
@@ -128,12 +154,35 @@ export const bio = {
         role: 'מפתח Full Stack',
         organization: 'אגף התקשוב וההגנה בסב״ר, צה״ל',
         logo: '/logos/idf-j6.png',
-        points: [
-          'תכנון ופיתוח של התראות למשתמשים, מנגנון מטמון למסד הנתונים, תשתית ניטור, לקוח להפצת תוכנה וממשקים למערכות חיצוניות.',
-          'כלים משותפים למפתחים: linter, ספריית תאריכים וחבילת ה־npm בשם Deep Pack.',
-          'תמיכה טכנולוגית במאות אנשי פיתוח.',
+        points: ['תמיכה טכנולוגית במאות אנשי פיתוח.'],
+        roles: [
+          {
+            title: 'מפתח Full Stack ABAP בכיר',
+            duration: 'שנה',
+            points: [
+              'מנגנון מטמון למסד הנתונים, תשתיות לוגים וניטור (cron, Splunk) ו־linter.',
+              {
+                text: 'Deep Pack, חבילת npm לרשתות מנותקות מהאינטרנט.',
+                url: 'https://github.com/tar-erpedia/deep-pack',
+              },
+              'הדרכת עובדים חדשים ומענה במוקד התמיכה הטכנולוגי.',
+            ],
+          },
+          {
+            title: 'מפתח Full Stack ABAP בכיר',
+            duration: 'שנתיים',
+            points: [
+              'התראות למשתמשים, מנגנון טריגרים במסד הנתונים וספריית תאריכים.',
+              'תשתית לממשקים עם כמה מערכות חיצוניות.',
+            ],
+          },
+          {
+            title: 'מפתח Full Stack ABAP זוטר',
+            duration: 'ארבע שנים',
+            points: ['לקוח להפצת תוכנה (C#, .NET) ולקוח FTP.', 'ממשק סנכרון עם מערכת ותיקה.'],
+          },
         ],
-        stack: 'C#, .NET, Node.js, Splunk',
+        stack: 'ABAP, C#, .NET, Node.js, Splunk',
       },
     ],
     skills: [
