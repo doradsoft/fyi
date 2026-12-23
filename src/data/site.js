@@ -6,25 +6,22 @@ const rawSiteUrl =
 export const site = {
   name: 'Dorad Levinshtein',
   shortName: 'FYI',
-  title: 'Dorad Levinshtein — Software Engineer',
-  description:
-    'Personal site of Dorad Levinshtein: software engineering bio, contact details, portfolio projects, and technical blog.',
   url: rawSiteUrl.replace(/\/+$/, ''),
-  locale: 'en_US',
   author: {
     name: 'Dorad Levinshtein',
     alternateName: 'doradsoft',
-    role: 'Software Engineer',
+    role: 'Software Architect',
     email: 'doradsoft@gmail.com',
     github: 'https://github.com/doradsoft',
     linkedin: 'https://www.linkedin.com/in/dorad-levinshtein/',
-    location: 'Remote / Worldwide',
   },
+  // A copy of the resume without the phone number: this repository is public.
+  resume: '/Dorad-Levinshtein-Resume.pdf',
   nav: [
-    { label: 'Home', path: '/' },
-    { label: 'Bio', path: '/bio/' },
-    { label: 'Portfolio', path: '/portfolio/' },
-    { label: 'Blog', path: '/blog/' },
+    { key: 'home', path: '/' },
+    { key: 'bio', path: '/bio/' },
+    { key: 'portfolio', path: '/portfolio/' },
+    { key: 'blog', path: '/blog/' },
   ],
 };
 

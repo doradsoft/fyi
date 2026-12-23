@@ -1,4 +1,5 @@
 import { RouterProvider, useRouter } from './lib/router.jsx';
+import { TypingProvider } from './lib/typing.jsx';
 import { Layout } from './components/Layout.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { BioPage } from './pages/BioPage.jsx';
@@ -8,14 +9,14 @@ import { BlogPostPage } from './pages/BlogPostPage.jsx';
 import { NotFoundPage } from './pages/NotFoundPage.jsx';
 
 function RouteView() {
-  const { path } = useRouter();
+  const { route } = useRouter();
 
-  if (path === '/') return <HomePage />;
-  if (path === '/bio/') return <BioPage />;
-  if (path === '/portfolio/') return <PortfolioPage />;
-  if (path === '/blog/') return <BlogIndexPage />;
-  if (path.startsWith('/blog/') && path !== '/blog/') {
-    const slug = path.replace(/^\/blog\//, '').replace(/\/$/, '');
+  if (route === '/') return <HomePage />;
+  if (route === '/bio/') return <BioPage />;
+  if (route === '/portfolio/') return <PortfolioPage />;
+  if (route === '/blog/') return <BlogIndexPage />;
+  if (route.startsWith('/blog/')) {
+    const slug = route.replace(/^\/blog\//, '').replace(/\/$/, '');
     return <BlogPostPage slug={slug} />;
   }
   return <NotFoundPage />;
@@ -24,9 +25,11 @@ function RouteView() {
 export function App({ initialPath }) {
   return (
     <RouterProvider initialPath={initialPath}>
-      <Layout>
-        <RouteView />
-      </Layout>
+      <TypingProvider>
+        <Layout>
+          <RouteView />
+        </Layout>
+      </TypingProvider>
     </RouterProvider>
   );
 }

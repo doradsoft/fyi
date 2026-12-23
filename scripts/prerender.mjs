@@ -25,8 +25,9 @@ function buildSitemapXml(routes, absoluteUrl, posts) {
 
   const urls = routes
     .map((route) => {
-      const lastmod = lastModByRoute.get(route) || latestPostDate;
-      const priority = route === '/' ? '1.0' : route.startsWith('/blog/') && route !== '/blog/' ? '0.8' : '0.9';
+      const lastmod = lastModByRoute.get(route.replace(/^\/he\//, '/')) || latestPostDate;
+      const isHome = route === '/' || route === '/he/';
+      const priority = isHome ? '1.0' : /\/blog\/.+/.test(route) ? '0.8' : '0.9';
       return [
         '  <url>',
         `    <loc>${xmlEscape(absoluteUrl(route))}</loc>`,
@@ -68,7 +69,7 @@ function buildRobotsTxt(absoluteUrl) {
   ].join('\n');
 }
 
-function buildRssXml(site, posts, absoluteUrl) {
+function buildRssXml(site, description, posts, absoluteUrl) {
   const items = posts
     .map((post) => {
       const url = absoluteUrl(`/blog/${post.slug}/`);
@@ -91,7 +92,7 @@ function buildRssXml(site, posts, absoluteUrl) {
     '  <channel>',
     `    <title>${xmlEscape(`${site.name} — Blog`)}</title>`,
     `    <link>${xmlEscape(absoluteUrl('/blog/'))}</link>`,
-    `    <description>${xmlEscape(site.description)}</description>`,
+    `    <description>${xmlEscape(description)}</description>`,
     '    <language>en-us</language>',
     `    <atom:link href="${xmlEscape(absoluteUrl('/rss.xml'))}" rel="self" type="application/rss+xml" />`,
     items,
@@ -114,13 +115,15 @@ function buildLlmsTxt(site, bio, projects, posts, absoluteUrl) {
     '',
     '## Pages',
     `- [Home](${absoluteUrl('/')}): Overview, contact links, featured portfolio, and latest writing.`,
-    `- [Bio](${absoluteUrl('/bio/')}): Biography, focus areas, experience timeline, and FAQ.`,
-    `- [Portfolio](${absoluteUrl('/portfolio/')}): Selected software engineering projects.`,
-    `- [Blog](${absoluteUrl('/blog/')}): Articles and notes.`,
+    `- [CV](${absoluteUrl('/bio/')}): Experience, skills, education, and a resume to download.`,
+    `- [Projects](${absoluteUrl('/portfolio/')}): Selected software engineering projects.`,
+    `- [Writing](${absoluteUrl('/blog/')}): Articles and notes.`,
+    '',
+    `Every page is also available in Hebrew under ${absoluteUrl('/he/')}.`,
     '',
     '## Projects',
     ...projects.map(
-      (project) => `- **${project.title}** (${project.year}): ${project.summary}${project.repoUrl ? ` — ${project.repoUrl}` : ''}`
+      (project) => `- **${project.title}** (${project.kind}): ${project.summary}${project.repoUrl ? ` — ${project.repoUrl}` : ''}`
     ),
     '',
     '## Blog Posts',
@@ -132,20 +135,24 @@ function buildLlmsTxt(site, bio, projects, posts, absoluteUrl) {
   return lines.join('\n');
 }
 
+function fillTemplate(template, { html, head, lang, dir }) {
+  return template
+    .replace('<html lang="en">', `<html lang="${lang}" dir="${dir}">`)
+    .replace('<!--app-head-->', () => head)
+    .replace('<!--app-html-->', () => html);
+}
+
 async function main() {
   const templatePath = path.join(distDir, 'index.html');
   const template = await readFile(templatePath, 'utf8');
   const serverEntryUrl = pathToFileURL(path.join(serverDir, 'entry-server.js')).href;
-  const { render, getAllStaticRoutes, site, absoluteUrl, bio, projects, posts } =
-    await import(serverEntryUrl);
+  const { render, getAllStaticRoutes, site, absoluteUrl, english } = await import(serverEntryUrl);
+  const { bio, projects, posts } = english;
 
   const routes = getAllStaticRoutes();
 
   for (const route of routes) {
-    const { html, head } = render(route);
-    const pageHtml = template
-      .replace('<!--app-head-->', head)
-      .replace('<!--app-html-->', html);
+    const pageHtml = fillTemplate(template, render(route));
 
     const outDir = route === '/' ? distDir : path.join(distDir, route.replace(/^\/|\/$/g, ''));
     await mkdir(outDir, { recursive: true });
@@ -153,10 +160,7 @@ async function main() {
   }
 
   // Generate 404.html for static hosts
-  const notFound = render('/404/');
-  const notFoundHtml = template
-    .replace('<!--app-head-->', notFound.head)
-    .replace('<!--app-html-->', notFound.html);
+  const notFoundHtml = fillTemplate(template, render('/404/'));
   await writeFile(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 
   // Generate SEO & AEO discovery files
@@ -168,7 +172,7 @@ async function main() {
   await writeFile(path.join(distDir, 'robots.txt'), buildRobotsTxt(absoluteUrl), 'utf8');
   await writeFile(
     path.join(distDir, 'rss.xml'),
-    buildRssXml(site, posts, absoluteUrl),
+    buildRssXml(site, english.description, posts, absoluteUrl),
     'utf8'
   );
   await writeFile(

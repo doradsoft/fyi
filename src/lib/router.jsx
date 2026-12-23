@@ -1,49 +1,43 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { localizePath, splitPath } from './i18n.js';
 import { applyClientMeta, normalizePath } from './seo.js';
 
-const RouterContext = createContext({
-  path: '/',
-  navigate: () => {},
-});
+const RouterContext = createContext(null);
 
 export function RouterProvider({ initialPath, children }) {
-  const [path, setPath] = useState(() => {
-    if (initialPath) return normalizePath(initialPath);
-    if (typeof window !== 'undefined') return normalizePath(window.location.pathname);
-    return '/';
+  const [location, setLocation] = useState(() => {
+    const path = initialPath || (typeof window !== 'undefined' ? window.location.pathname : '/');
+    return { path: normalizePath(path), languageSwitches: 0 };
   });
 
+  const goTo = (next) => {
+    setLocation((current) => {
+      const isSwitch = splitPath(current.path).lang !== splitPath(next).lang;
+      return { path: next, languageSwitches: current.languageSwitches + (isSwitch ? 1 : 0) };
+    });
+    applyClientMeta(next);
+  };
+
   useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-
-    const handlePopState = () => {
-      const next = normalizePath(window.location.pathname);
-      setPath(next);
-      applyClientMeta(next);
-    };
-
+    const handlePopState = () => goTo(normalizePath(window.location.pathname));
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   const navigate = (to) => {
     const next = normalizePath(to);
-    if (typeof window === 'undefined') {
-      setPath(next);
-      return;
-    }
-    if (next === path) {
+    if (next === location.path) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+    const staysOnPage = splitPath(next).route === splitPath(location.path).route;
     window.history.pushState({}, '', next);
-    setPath(next);
-    applyClientMeta(next);
-    window.scrollTo(0, 0);
+    goTo(next);
+    if (!staysOnPage) window.scrollTo(0, 0);
   };
 
   return (
-    <RouterContext.Provider value={{ path, navigate }}>
+    <RouterContext.Provider value={{ ...location, ...splitPath(location.path), navigate }}>
       {children}
     </RouterContext.Provider>
   );
@@ -53,28 +47,22 @@ export function useRouter() {
   return useContext(RouterContext);
 }
 
-export function Link({ to, className, children, onClick, ...props }) {
-  const { navigate } = useRouter();
+// `to` is a route without a language prefix; links stay in the current language
+// unless `lang` says otherwise.
+export function Link({ to, lang, children, ...props }) {
+  const { lang: currentLang, navigate } = useRouter();
+  const href = localizePath(to, lang ?? currentLang);
 
   const handleClick = (event) => {
-    if (onClick) onClick(event);
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      props.target === '_blank'
-    ) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
     }
     event.preventDefault();
-    navigate(to);
+    navigate(href);
   };
 
   return (
-    <a href={to} className={className} onClick={handleClick} {...props}>
+    <a href={href} lang={lang} onClick={handleClick} {...props}>
       {children}
     </a>
   );

@@ -1,7 +1,9 @@
 import { site, absoluteUrl } from '../data/site.js';
-import { bio } from '../data/bio.js';
-import { projects } from '../data/projects.js';
-import { posts, getPostBySlug } from '../data/posts.js';
+import { bio as bios } from '../data/bio.js';
+import { projects as allProjects } from '../data/projects.js';
+import { posts as allPosts, getPostBySlug } from '../data/posts.js';
+import { ui } from '../data/ui.js';
+import { getLanguage, languages, localize, localizePath, splitPath } from './i18n.js';
 
 function personSchema() {
   return {
@@ -16,14 +18,14 @@ function personSchema() {
   };
 }
 
-function websiteSchema() {
+function websiteSchema(lang) {
   return {
     '@type': 'WebSite',
     '@id': `${site.url}/#website`,
     url: `${site.url}/`,
     name: `${site.name} — ${site.shortName}`,
-    description: site.description,
-    inLanguage: 'en',
+    description: ui[lang].siteDescription,
+    inLanguage: ['en', 'he'],
     publisher: { '@id': `${site.url}/#person` },
   };
 }
@@ -49,24 +51,34 @@ export function normalizePath(pathname = '/') {
 
 export function getRouteMeta(pathname) {
   const path = normalizePath(pathname);
+  const { lang, route } = splitPath(path);
+  const text = ui[lang];
+  const fullName = `${text.firstName} ${text.lastName}`;
+  const bio = bios[lang];
+  const projects = allProjects.map((project) => localize(project, lang));
+  const posts = allPosts.map((post) => localize(post, lang));
+  const localUrl = (to) => absoluteUrl(localizePath(to, lang));
+  const crumb = (key, to) => ({ name: text[key], path: localizePath(to, lang) });
 
-  if (path === '/') {
+  if (route === '/') {
     return {
       path,
-      title: site.title,
-      description: site.description,
+      lang,
+      route,
+      title: text.siteTitle,
+      description: text.siteDescription,
       type: 'website',
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
           personSchema(),
-          websiteSchema(),
+          websiteSchema(lang),
           {
             '@type': 'ProfilePage',
             '@id': `${site.url}/#profilepage`,
-            url: absoluteUrl('/'),
-            name: site.title,
-            description: site.description,
+            url: localUrl('/'),
+            name: text.siteTitle,
+            description: text.siteDescription,
             mainEntity: { '@id': `${site.url}/#person` },
           },
         ],
@@ -74,11 +86,13 @@ export function getRouteMeta(pathname) {
     };
   }
 
-  if (path === '/bio/') {
-    const title = `Bio & FAQ — ${site.name}`;
+  if (route === '/bio/') {
+    const title = `${text.bio} — ${fullName}`;
     const description = bio.summary;
     return {
       path,
+      lang,
+      route,
       title,
       description,
       type: 'profile',
@@ -88,7 +102,7 @@ export function getRouteMeta(pathname) {
           personSchema(),
           {
             '@type': 'ProfilePage',
-            url: absoluteUrl('/bio/'),
+            url: localUrl('/bio/'),
             name: title,
             description,
             mainEntity: { '@id': `${site.url}/#person` },
@@ -105,19 +119,21 @@ export function getRouteMeta(pathname) {
             })),
           },
           breadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Bio', path: '/bio/' },
+            crumb('home', '/'),
+            crumb('bio', '/bio/'),
           ]),
         ],
       },
     };
   }
 
-  if (path === '/portfolio/') {
-    const title = `Portfolio — ${site.name}`;
-    const description = `Selected software engineering projects and open-source work by ${site.name}.`;
+  if (route === '/portfolio/') {
+    const title = `${text.portfolio} — ${fullName}`;
+    const description = text.portfolioDescription;
     return {
       path,
+      lang,
+      route,
       title,
       description,
       type: 'website',
@@ -127,7 +143,7 @@ export function getRouteMeta(pathname) {
           personSchema(),
           {
             '@type': 'CollectionPage',
-            url: absoluteUrl('/portfolio/'),
+            url: localUrl('/portfolio/'),
             name: title,
             description,
             author: { '@id': `${site.url}/#person` },
@@ -141,7 +157,7 @@ export function getRouteMeta(pathname) {
                   name: project.title,
                   description: project.summary,
                   codeRepository: project.repoUrl || undefined,
-                  url: project.liveUrl || project.repoUrl || absoluteUrl('/portfolio/'),
+                  url: project.liveUrl || project.repoUrl || localUrl('/portfolio/'),
                   programmingLanguage: project.tags,
                   author: { '@id': `${site.url}/#person` },
                 },
@@ -149,19 +165,21 @@ export function getRouteMeta(pathname) {
             },
           },
           breadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Portfolio', path: '/portfolio/' },
+            crumb('home', '/'),
+            crumb('portfolio', '/portfolio/'),
           ]),
         ],
       },
     };
   }
 
-  if (path === '/blog/') {
-    const title = `Blog — ${site.name}`;
-    const description = `Articles and engineering notes by ${site.name} on web development, performance, SEO, and software design.`;
+  if (route === '/blog/') {
+    const title = `${text.blog} — ${fullName}`;
+    const description = text.blogDescription;
     return {
       path,
+      lang,
+      route,
       title,
       description,
       type: 'website',
@@ -171,7 +189,7 @@ export function getRouteMeta(pathname) {
           personSchema(),
           {
             '@type': 'Blog',
-            url: absoluteUrl('/blog/'),
+            url: localUrl('/blog/'),
             name: title,
             description,
             author: { '@id': `${site.url}/#person` },
@@ -181,26 +199,29 @@ export function getRouteMeta(pathname) {
               description: post.description,
               datePublished: post.datePublished,
               dateModified: post.dateModified,
-              url: absoluteUrl(`/blog/${post.slug}/`),
+              url: localUrl(`/blog/${post.slug}/`),
               author: { '@id': `${site.url}/#person` },
             })),
           },
           breadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Blog', path: '/blog/' },
+            crumb('home', '/'),
+            crumb('blog', '/blog/'),
           ]),
         ],
       },
     };
   }
 
-  if (path.startsWith('/blog/') && path !== '/blog/') {
-    const slug = path.replace(/^\/blog\//, '').replace(/\/$/, '');
-    const post = getPostBySlug(slug);
-    if (post) {
-      const title = `${post.title} — ${site.name}`;
+  if (route.startsWith('/blog/')) {
+    const slug = route.replace(/^\/blog\//, '').replace(/\/$/, '');
+    const entry = getPostBySlug(slug);
+    if (entry) {
+      const post = localize(entry, lang);
+      const title = `${post.title} — ${fullName}`;
       return {
         path,
+        lang,
+        route,
         title,
         description: post.description,
         type: 'article',
@@ -219,16 +240,16 @@ export function getRouteMeta(pathname) {
               keywords: post.tags.join(', '),
               mainEntityOfPage: {
                 '@type': 'WebPage',
-                '@id': absoluteUrl(`/blog/${post.slug}/`),
+                '@id': localUrl(`/blog/${post.slug}/`),
               },
-              url: absoluteUrl(`/blog/${post.slug}/`),
+              url: localUrl(`/blog/${post.slug}/`),
               author: { '@id': `${site.url}/#person` },
               publisher: { '@id': `${site.url}/#person` },
             },
             breadcrumbSchema([
-              { name: 'Home', path: '/' },
-              { name: 'Blog', path: '/blog/' },
-              { name: post.title, path: `/blog/${post.slug}/` },
+              crumb('home', '/'),
+              crumb('blog', '/blog/'),
+              { name: post.title, path },
             ]),
           ],
         },
@@ -238,8 +259,10 @@ export function getRouteMeta(pathname) {
 
   return {
     path,
-    title: `Page Not Found — ${site.name}`,
-    description: site.description,
+    lang,
+    route,
+    title: `${text.notFoundTitle} — ${fullName}`,
+    description: text.siteDescription,
     type: 'website',
     robots: 'noindex,follow',
     jsonLd: null,
@@ -247,13 +270,14 @@ export function getRouteMeta(pathname) {
 }
 
 export function getAllStaticRoutes() {
-  return [
+  const routes = [
     '/',
     '/bio/',
     '/portfolio/',
     '/blog/',
-    ...posts.map((post) => `/blog/${post.slug}/`),
+    ...allPosts.map((post) => `/blog/${post.slug}/`),
   ];
+  return languages.flatMap(({ code }) => routes.map((route) => localizePath(route, code)));
 }
 
 export function buildHeadTags(meta) {
@@ -266,16 +290,26 @@ export function buildHeadTags(meta) {
     `<meta name="author" content="${escapeAttr(site.author.name)}" />`,
     `<link rel="canonical" href="${escapeAttr(canonical)}" />`,
     `<meta property="og:site_name" content="${escapeAttr(`${site.name} — ${site.shortName}`)}" />`,
-    `<meta property="og:locale" content="${escapeAttr(site.locale)}" />`,
+    `<meta property="og:locale" content="${meta.lang === 'he' ? 'he_IL' : 'en_US'}" />`,
     `<meta property="og:type" content="${escapeAttr(meta.type || 'website')}" />`,
     `<meta property="og:title" content="${escapeAttr(meta.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(meta.description)}" />`,
     `<meta property="og:url" content="${escapeAttr(canonical)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta property="og:image" content="${escapeAttr(absoluteUrl('/og.png'))}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escapeAttr(ui[meta.lang].siteTitle)}" />`,
     `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`,
   ];
 
+  if (!meta.robots) {
+    for (const { code } of languages) {
+      const url = absoluteUrl(localizePath(meta.route, code));
+      tags.push(`<link rel="alternate" hreflang="${code}" href="${escapeAttr(url)}" />`);
+    }
+  }
   if (meta.publishedTime) {
     tags.push(
       `<meta property="article:published_time" content="${escapeAttr(meta.publishedTime)}" />`
@@ -299,6 +333,8 @@ export function applyClientMeta(pathname) {
   if (typeof document === 'undefined') return;
   const meta = getRouteMeta(pathname);
   document.title = meta.title;
+  document.documentElement.lang = meta.lang;
+  document.documentElement.dir = getLanguage(meta.lang).dir;
 
   const setMeta = (selector, attr, value) => {
     const el = document.querySelector(selector);
@@ -307,6 +343,9 @@ export function applyClientMeta(pathname) {
 
   setMeta('meta[name="description"]', 'content', meta.description);
   setMeta('link[rel="canonical"]', 'href', absoluteUrl(meta.path));
+  for (const { code } of languages) {
+    setMeta(`link[hreflang="${code}"]`, 'href', absoluteUrl(localizePath(meta.route, code)));
+  }
   setMeta('meta[property="og:title"]', 'content', meta.title);
   setMeta('meta[property="og:description"]', 'content', meta.description);
   setMeta('meta[property="og:url"]', 'content', absoluteUrl(meta.path));

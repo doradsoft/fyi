@@ -1,53 +1,64 @@
+import { BrandIcon } from './BrandIcons.jsx';
 import { site } from '../data/site.js';
+import { languages } from '../lib/i18n.js';
 import { Link, useRouter } from '../lib/router.jsx';
+import { Typed, useText } from '../lib/typing.jsx';
 
 export function Layout({ children }) {
-  const { path } = useRouter();
+  const { lang, route } = useRouter();
+  const text = useText();
 
-  const isActive = (navPath) => {
-    if (navPath === '/') return path === '/';
-    return path === navPath || path.startsWith(navPath);
-  };
+  const isActive = (path) => (path === '/' ? route === '/' : route.startsWith(path));
 
   return (
-    <div className="page">
+    <div className={route === '/' ? 'page page-home' : 'page'}>
       <a className="skip-link" href="#main-content">
-        Skip to content
+        {text.skip}
       </a>
 
       <header className="site-header">
-        <Link className="brand" to="/">
-          {site.name}
-        </Link>
-        <nav className="nav" aria-label="Primary">
+        <nav className="nav" aria-label={text.primaryNav}>
           {site.nav.map((item) => (
             <Link
               key={item.path}
               to={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-              className={isActive(item.path) ? 'active' : undefined}
             >
-              {item.label}
+              <Typed>{text[item.key]}</Typed>
+            </Link>
+          ))}
+        </nav>
+        <nav className="toggle" aria-label={text.languageNav}>
+          {languages.map((language) => (
+            <Link
+              key={language.code}
+              to={route}
+              lang={language.code}
+              hrefLang={language.code}
+              aria-label={language.name}
+              aria-current={language.code === lang ? 'true' : undefined}
+            >
+              {language.label}
             </Link>
           ))}
         </nav>
       </header>
 
-      <main id="main-content" className="content">
-        {children}
-      </main>
+      <main id="main-content">{children}</main>
 
       <footer className="site-footer">
         <p>
-          &copy; {new Date().getFullYear()} {site.name}
+          {text.firstName} {text.lastName}
         </p>
         <div className="footer-links">
-          <a href={`mailto:${site.author.email}`}>Email</a>
-          <a href={site.author.github} target="_blank" rel="noreferrer">
-            GitHub
+          <a href={`mailto:${site.author.email}`} aria-label={text.email}>
+            <BrandIcon name="gmail" />
           </a>
-          <a href={site.author.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
+          <a href={site.author.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <BrandIcon name="github" />
+          </a>
+          <a href={site.author.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <BrandIcon name="linkedin" />
           </a>
           <a href="/rss.xml">RSS</a>
           <a href="/llms.txt">llms.txt</a>
