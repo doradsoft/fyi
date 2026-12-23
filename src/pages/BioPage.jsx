@@ -36,10 +36,15 @@ export function BioPage() {
         <ol className="stack">
           {bio.timeline.map((item) => (
             <li key={item.period}>
-              <h3>
-                {item.role}, <bdi>{item.organization}</bdi>
-              </h3>
-              <p className="muted">{item.period}</p>
+              <div className="job">
+                <img src={item.logo} alt="" width="56" height="56" />
+                <div>
+                  <h3>
+                    {item.role}, <bdi>{item.organization}</bdi>
+                  </h3>
+                  <p className="muted">{item.period}</p>
+                </div>
+              </div>
               <ul className="points">
                 {item.points.map((point) => (
                   <li key={point}>{point}</li>

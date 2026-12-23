@@ -7,13 +7,13 @@ export const projects = [
     liveUrl: 'https://xn--febl3a.co.il/',
     en: {
       title: 'Bible on Site',
-      kind: 'Website and apps, contributor',
+      kind: 'Interactive study program: website, app and daily leaflet',
       summary:
         'The complete Hebrew Bible with commentaries and articles, on the web, Android, iOS and Windows.',
     },
     he: {
       title: 'תנך על הפרק',
-      kind: 'אתר ואפליקציות, תרומה לפרויקט',
+      kind: 'תכנית לימוד אינטראקטיבית: אתר, יישומון ועלון יומי',
       summary: 'כל התנ״ך עם פירושים ומאמרים, באתר ובאפליקציות לאנדרואיד, iOS ו־Windows.',
     },
   },
@@ -25,13 +25,13 @@ export const projects = [
     liveUrl: 'https://play.google.com/store/apps/details?id=com.doradsoft.ulpan',
     en: {
       title: 'Ulpan',
-      kind: 'Learning games',
+      kind: 'Educational games for Israeli children',
       summary:
         'Offline learning games in Hebrew. Trace a word, cut a cake into fractions, set a clock or place the cities of refuge on a map. No ads and no sign-in.',
     },
     he: {
       title: 'אולפן',
-      kind: 'משחקי למידה',
+      kind: 'משחקי למידה חינוכיים לילדים ישראלים',
       summary:
         'משחקי למידה בעברית שעובדים בלי אינטרנט: כותבים מילה, חותכים עוגה לשברים, מכוונים שעון או מניחים את ערי המקלט על המפה. בלי פרסומות ובלי הרשמה.',
     },
@@ -63,14 +63,14 @@ export const projects = [
     liveUrl: null,
     en: {
       title: 'Wrong Lang',
-      kind: 'VS Code extension',
+      kind: 'MCP server, as a VS Code extension',
       summary:
         'You looked up and the whole sentence was typed in the wrong keyboard layout. This lets your AI assistant read it anyway.',
     },
     he: {
       title: 'Wrong Lang',
-      kind: 'תוסף ל־VS Code',
-      summary: 'הרמת מבט, וכל המשפט הוקלד בפריסה הלא נכונה. התוסף מאפשר לעוזר ה־AI להבין אותו בכל זאת.',
+      kind: 'שרת MCP, כתוסף ל־VS Code',
+      summary: 'הרמת מבט, וכל המשפט הוקלד בפריסה הלא נכונה. השרת מאפשר לעוזר ה־AI להבין אותו בכל זאת.',
     },
   },
   {

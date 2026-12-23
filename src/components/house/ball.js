@@ -10,15 +10,19 @@ export function followBall(house) {
   let points = [];
   let rooms = [];
   let hop = 0;
-  let position = [0, 0];
+  let position = [0, 0, 1];
   let places = new Map();
 
   const locate = (index, t) => {
-    const [fromX, fromY] = points[index];
-    const [toX, toY] = points[index + 1];
+    const [fromX, fromY, fromSize] = points[index];
+    const [toX, toY, toSize] = points[index + 1];
     // The first leg is the shot at the hoop, the rest are falls with a bounce.
     const lift = index === 0 ? 5.2 * hop * t * (1 - t) : 4.4 * hop * t * (1 - t) ** 2;
-    return [fromX + (toX - fromX) * t, fromY + (toY - fromY) * t - lift];
+    return [
+      fromX + (toX - fromX) * t,
+      fromY + (toY - fromY) * t - lift,
+      fromSize + (toSize - fromSize) * t,
+    ];
   };
 
   const move = () => {
@@ -48,8 +52,8 @@ export function followBall(house) {
     }
 
     position = locate(index, t);
-    const [x, y] = position;
-    ball.style.transform = `translate(${x}px, ${y}px) rotate(${(x + y) * 0.9}deg)`;
+    const [x, y, size] = position;
+    ball.style.transform = `translate(${x}px, ${y}px) rotate(${(x + y) * 0.9}deg) scale(${size})`;
     for (const { element, firstStop } of rooms) {
       const isLit = isCalm || index >= firstStop || (index === firstStop - 1 && t > 0.96);
       element.classList.toggle('is-lit', isLit);
@@ -63,19 +67,26 @@ export function followBall(house) {
     for (const element of spots) {
       const box = element.querySelector('svg').getBoundingClientRect();
       const scale = box.width / DRAWING_WIDTH;
-      const isOnLeft = box.left + box.right < origin.left + origin.right;
+      const parent = element.parentElement.getBoundingClientRect();
+      const isOnLeft = box.left + box.right < parent.left + parent.right;
+      // A pane is a quarter of a room, so the ball shrinks to fit it.
+      const size = element.parentElement.classList.contains('panes') ? 0.55 : 1;
       if (element.classList.contains('room')) rooms.push({ element, firstStop: points.length });
       for (const [x, y] of JSON.parse(element.dataset.stops)) {
         let drawnX = x;
         if (x === 'side') drawnX = isOnLeft ? 618 : 22;
         if (x === 'wall') drawnX = isOnLeft ? 647 : -7;
-        points.push([box.left - origin.left + drawnX * scale, box.top - origin.top + y * scale]);
+        points.push([
+          box.left - origin.left + drawnX * scale,
+          box.top - origin.top + y * scale,
+          size,
+        ]);
       }
       hop = box.width * 0.12;
     }
 
     places = new Map(
-      Array.from(house.querySelectorAll('.roof > *, .floor > *, .shelf li, .off-work li'), (element) => [
+      Array.from(house.querySelectorAll('.roof > *, .floor > *, .shelf li, .panes > *'), (element) => [
         element,
         element.offsetLeft,
       ]),

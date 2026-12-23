@@ -21,20 +21,22 @@ export function OffWorkFloor() {
   const { lang } = useRouter();
   const text = useText();
   return (
-    <section className="off-work" aria-labelledby="off-work">
-      <h2 id="off-work">
-        <Typed>{text.offWork.title}</Typed>
-      </h2>
-      <ul>
+    <section className="floor off-work" aria-labelledby="off-work">
+      <div className="panes">
         {rooms.map(({ id, Scene, stops = courtStops[lang] }) => (
-          <li key={id} className={`room ${id}`} data-stops={JSON.stringify(stops)}>
+          <div key={id} className={`room ${id}`} data-stops={JSON.stringify(stops)}>
             <Scene />
-            <h3>
-              <Typed>{text.offWork[id]}</Typed>
-            </h3>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
+      <div className="caption">
+        <h2 id="off-work">
+          <Typed>{text.offWork.title}</Typed>
+        </h2>
+        <p>
+          <Typed>{text.offWork.text}</Typed>
+        </p>
+      </div>
     </section>
   );
 }

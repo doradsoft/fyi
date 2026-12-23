@@ -31,23 +31,30 @@ function Family() {
       />
       <circle cx="500" cy="130" r="8" fill="#7fdcc0" />
       <path d="M462 190l-28 28-24-6" stroke="#2a6fd0" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      {/* middle child with a book */}
-      <path d="M380 240v28M402 240v28" stroke="#0a2438" strokeWidth="13" strokeLinecap="round" />
-      <path d="M370 244q-4-44 8-50 12-5 26 0 12 6 8 50z" fill="#eaf6f3" />
-      <ellipse cx="391" cy="174" rx="20" ry="21" fill="var(--skin)" />
-      <path d="M370 178q-4-28 21-28t21 28q-6-14-21-14t-21 14z" fill="#94623d" />
-      <path d="M362 210q16-7 29 2 13-9 29-2v24q-16-6-29 2-13-8-29-2z" fill="#f28a3c" />
-      <path d="M391 212v24" stroke="#b85f1c" strokeWidth="3" />
-      {/* eldest child with a tower of blocks */}
-      <path d="M176 322h50" stroke="#2a6fd0" strokeWidth="19" strokeLinecap="round" />
-      <path d="M182 322q-4-48 10-54 14-5 28 0 12 6 8 54z" fill="#ffe08a" />
-      <path d="M196 280l-30 2" stroke="var(--skin)" strokeWidth="11" strokeLinecap="round" />
-      <ellipse cx="205" cy="246" rx="22" ry="23" fill="var(--skin)" />
-      <path d="M186 238q2-20 22-20 24 2 22 32-2 12 4 20-16 2-18-12l-2-18q-14 4-28-2z" fill="#94623d" />
-      <path d="M108 302h30v30h-30z" fill="#7fdcc0" />
-      <path d="M140 302h30v30h-30z" fill="#eaf6f3" />
-      <path d="M122 272h30v30h-30z" fill="#2a6fd0" />
-      {/* youngest child, waiting for the ball */}
+      {/* eldest child, reading */}
+      <path d="M378 246v36M404 246v36" stroke="#eaf6f3" strokeWidth="13" strokeLinecap="round" />
+      <path d="M376 288h8M400 288h8" stroke="#0a2438" strokeWidth="12" strokeLinecap="round" />
+      <path d="M366 152q-16 34-6 66 14 2 18-10l-2-48zM416 152q16 34 6 66-14 2-18-10l2-48z" fill="#94623d" />
+      <path d="M358 258q8-74 20-80 13-5 26 0 12 6 20 80z" fill="#f28a3c" />
+      <ellipse cx="391" cy="150" rx="22" ry="24" fill="var(--skin)" />
+      <path d="M367 160q-6-38 24-38t24 38q-4-20-22-24-20 6-26 24z" fill="#94623d" />
+      <path d="M362 204q16-7 29 2 13-9 29-2v26q-16-6-29 2-13-8-29-2z" fill="#eaf6f3" />
+      <path d="M391 206v26" stroke="#a9cfd2" strokeWidth="3" />
+      {/* middle child with a tower of blocks */}
+      <g transform="translate(24 50) scale(.85)">
+        <path d="M176 322h50" stroke="#2a6fd0" strokeWidth="19" strokeLinecap="round" />
+        <path d="M182 322q-4-48 10-54 14-5 28 0 12 6 8 54z" fill="#ffe08a" />
+        <path d="M196 280l-30 2" stroke="var(--skin)" strokeWidth="11" strokeLinecap="round" />
+        <ellipse cx="205" cy="246" rx="22" ry="23" fill="var(--skin)" />
+        <path
+          d="M186 238q2-20 22-20 24 2 22 32-2 12 4 20-16 2-18-12l-2-18q-14 4-28-2z"
+          fill="#94623d"
+        />
+        <path d="M108 302h30v30h-30z" fill="#7fdcc0" />
+        <path d="M140 302h30v30h-30z" fill="#eaf6f3" />
+        <path d="M122 272h30v30h-30z" fill="#2a6fd0" />
+      </g>
+      {/* youngest child, a toddler */}
       <path d="M592 326h-28" stroke="#56b9a4" strokeWidth="17" strokeLinecap="round" />
       <path d="M576 330q-4-34 8-40 12-4 24 0 10 8 6 40z" fill="#7fdcc0" />
       <path d="M590 302l-26 2" stroke="var(--skin)" strokeWidth="10" strokeLinecap="round" />

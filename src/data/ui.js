@@ -39,8 +39,8 @@ export const ui = {
     downloadResume: 'Download my resume (PDF)',
     offWork: {
       title: 'Off work',
+      text: 'Reading the Torah, family, trips and basketball.',
       torah: 'Reading the Torah',
-      family: 'Family',
       basketball: 'Basketball',
       trips: 'Trips',
     },
@@ -102,8 +102,8 @@ export const ui = {
     downloadResume: 'להורדת קורות החיים (PDF באנגלית)',
     offWork: {
       title: 'מחוץ לעבודה',
+      text: 'קריאה בתורה, משפחה, טיולים וכדורסל.',
       torah: 'קריאה בתורה',
-      family: 'משפחה',
       basketball: 'כדורסל',
       trips: 'טיולים',
     },

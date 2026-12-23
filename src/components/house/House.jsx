@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
 import { posts } from '../../data/posts.js';
-import { site } from '../../data/site.js';
 import { localize } from '../../lib/i18n.js';
 import { Link, useRouter } from '../../lib/router.jsx';
 import { Typed, useText } from '../../lib/typing.jsx';
@@ -70,9 +69,6 @@ export function House() {
           <p className="lead">
             <Typed>{text.tagline}</Typed>
           </p>
-          <a className="button" href={site.resume} download>
-            <Typed>{text.downloadResume}</Typed>
-          </a>
         </div>
         <div data-stops="[[452,166],[192,176]]">
           <RoofScene />

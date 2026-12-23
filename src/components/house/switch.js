@@ -31,7 +31,7 @@ export function playSwitch(house, before, after) {
   }
 
   const [fromX, fromY] = before.position;
-  const [toX, toY] = after.position;
+  const [toX, toY, size] = after.position;
   const lift = Math.min(170, window.innerHeight * 0.2);
   const spin = toX < fromX ? -1 : 1;
   const frames = Array.from({ length: 21 }, (_, step) => {
@@ -39,7 +39,7 @@ export function playSwitch(house, before, after) {
     const x = fromX + (toX - fromX) * t;
     const y = fromY + (toY - fromY) * t - 4 * lift * t * (1 - t);
     const turn = (toX + toY) * 0.9 - spin * 540 * (1 - t);
-    return { transform: `translate(${x}px, ${y}px) rotate(${turn}deg)` };
+    return { transform: `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${size})` };
   });
   house.querySelector('.ball').animate(frames, { duration: DURATION });
   house

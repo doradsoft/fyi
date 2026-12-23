@@ -2,7 +2,7 @@ export const bio = {
   en: {
     headline: 'Software architect at Synopsys.',
     summary:
-      'Dorad Levinshtein (doradsoft) is a software architect at Synopsys who also builds websites, apps and developer tools, including Ulpan, HTML Flip Book and contributions to Bible on Site.',
+      'Dorad Levinshtein (doradsoft) is a software architect at Synopsys who also builds websites, apps and developer tools, including Bible on Site, Ulpan and HTML Flip Book.',
     paragraphs: [
       'An experienced software engineer who adapts to what the organization needs and to what makes each role unique. Father of three sweet children.',
     ],
@@ -11,6 +11,7 @@ export const bio = {
         period: 'March 2024 to today',
         role: 'Software Architect',
         organization: 'Synopsys',
+        logo: '/logos/synopsys.png',
         points: [
           'Requirement, design and code reviews for a hardware CI tool.',
           'Technological authority for about 25 developers.',
@@ -21,6 +22,7 @@ export const bio = {
         period: 'August 2023 to March 2024',
         role: 'AI Software Engineer',
         organization: 'Synopsys',
+        logo: '/logos/synopsys.png',
         points: [
           'Built a GenAI copilot feature for an IDE plugin.',
           'Integrated multiple components into a deployment-ready product.',
@@ -31,6 +33,7 @@ export const bio = {
         period: 'June 2022 to August 2023',
         role: 'Senior Software Engineer',
         organization: 'Synopsys',
+        logo: '/logos/synopsys.png',
         points: [
           'Developed IDE plugins for VS Code and Eclipse.',
           'Set up modern procedures for CI/CD, git workflow, validation and review.',
@@ -41,6 +44,7 @@ export const bio = {
         period: 'February 2015 to May 2022',
         role: 'Full Stack Developer',
         organization: 'J6 & Cyber Defense Directorate, IDF',
+        logo: '/logos/idf-j6.png',
         points: [
           'Designed and developed user notifications, a database cache, monitoring infrastructure, a software provisioning client and interfaces to external systems.',
           'Wrote shared developer tools: a linter, a date and time library and the npm package Deep Pack.',
@@ -87,7 +91,7 @@ export const bio = {
   he: {
     headline: 'ארכיטקט תוכנה ב־Synopsys.',
     summary:
-      'דורעד לוינשטיין (doradsoft), ארכיטקט תוכנה ב־Synopsys, בונה גם אתרים, אפליקציות וכלי פיתוח, בהם אולפן, HTML Flip Book ותרומה לפרויקט תנך על הפרק.',
+      'דורעד לוינשטיין (doradsoft), ארכיטקט תוכנה ב־Synopsys, בונה גם אתרים, אפליקציות וכלי פיתוח, בהם תנך על הפרק, אולפן ו־HTML Flip Book.',
     paragraphs: [
       'מהנדס תוכנה מנוסה, שמתאים את עצמו לצרכים של הארגון ולמה שמייחד כל תפקיד. אבא לשלושה ילדים מתוקים.',
     ],
@@ -96,6 +100,7 @@ export const bio = {
         period: 'ממרץ 2024 ועד היום',
         role: 'ארכיטקט תוכנה',
         organization: 'Synopsys',
+        logo: '/logos/synopsys.png',
         points: ['סקירות דרישות, עיצוב וקוד לכלי CI לחומרה.', 'סמכות טכנולוגית לכ־25 אנשי פיתוח.'],
         stack: 'Python, Django, FastAPI, SQLAlchemy, MySQL, PostgreSQL, TypeScript, React',
       },
@@ -103,6 +108,7 @@ export const bio = {
         period: 'אוגוסט 2023 עד מרץ 2024',
         role: 'מהנדס תוכנה, AI',
         organization: 'Synopsys',
+        logo: '/logos/synopsys.png',
         points: ['פיתוח עוזר GenAI לתוסף של סביבת פיתוח.', 'חיבור של כמה רכיבים למוצר אחד שמוכן להפצה.'],
         stack: 'Python, C++, Java, Docker, Splunk',
       },
@@ -110,6 +116,7 @@ export const bio = {
         period: 'יוני 2022 עד אוגוסט 2023',
         role: 'מהנדס תוכנה בכיר',
         organization: 'Synopsys',
+        logo: '/logos/synopsys.png',
         points: [
           'פיתוח תוספים ל־VS Code ול־Eclipse.',
           'הגדרת נהלים מודרניים ל־CI/CD, לעבודה עם git, לבדיקות ולסקירות.',
@@ -120,6 +127,7 @@ export const bio = {
         period: 'פברואר 2015 עד מאי 2022',
         role: 'מפתח Full Stack',
         organization: 'אגף התקשוב וההגנה בסב״ר, צה״ל',
+        logo: '/logos/idf-j6.png',
         points: [
           'תכנון ופיתוח של התראות למשתמשים, מנגנון מטמון למסד הנתונים, תשתית ניטור, לקוח להפצת תוכנה וממשקים למערכות חיצוניות.',
           'כלים משותפים למפתחים: linter, ספריית תאריכים וחבילת ה־npm בשם Deep Pack.',
