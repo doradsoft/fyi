@@ -1,10 +1,11 @@
 import { site } from '../data/site.js';
 import { useText } from '../lib/typing.jsx';
+import { BrandIcon } from './BrandIcons.jsx';
 
 const rows = [
-  { value: site.author.email, href: `mailto:${site.author.email}` },
-  { label: 'GitHub', value: site.author.alternateName, href: site.author.github },
-  { label: 'LinkedIn', value: 'dorad-levinshtein', href: site.author.linkedin },
+  { icon: 'gmail', value: site.author.email, href: `mailto:${site.author.email}` },
+  { icon: 'github', label: 'GitHub', value: site.author.alternateName, href: site.author.github },
+  { icon: 'linkedin', label: 'LinkedIn', value: 'dorad-levinshtein', href: site.author.linkedin },
 ];
 
 export function ContactRows() {
@@ -18,7 +19,8 @@ export function ContactRows() {
             href={row.href}
             {...(row.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}
           >
-            <span>{row.label ?? email}</span>
+            <BrandIcon name={row.icon} />
+            <span className="visually-hidden">{row.label ?? email}</span>
             <strong>
               <bdi>{row.value}</bdi>
             </strong>

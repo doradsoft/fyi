@@ -1,3 +1,4 @@
+import { BrandIcon } from './BrandIcons.jsx';
 import { site } from '../data/site.js';
 import { languages } from '../lib/i18n.js';
 import { Link, useRouter } from '../lib/router.jsx';
@@ -50,12 +51,14 @@ export function Layout({ children }) {
           {text.firstName} {text.lastName}
         </p>
         <div className="footer-links">
-          <a href={`mailto:${site.author.email}`}>{text.email}</a>
-          <a href={site.author.github} target="_blank" rel="noreferrer">
-            GitHub
+          <a href={`mailto:${site.author.email}`} aria-label={text.email}>
+            <BrandIcon name="gmail" />
           </a>
-          <a href={site.author.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
+          <a href={site.author.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <BrandIcon name="github" />
+          </a>
+          <a href={site.author.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <BrandIcon name="linkedin" />
           </a>
           <a href="/rss.xml">RSS</a>
           <a href="/llms.txt">llms.txt</a>
