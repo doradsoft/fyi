@@ -1,101 +1,73 @@
 import { bio } from '../data/bio.js';
-import { site } from '../data/site.js';
-import { Link } from '../lib/router.jsx';
+import { ContactRows } from '../components/ContactRows.jsx';
+import { PageHeader } from '../components/PageHeader.jsx';
 
 export function BioPage() {
   return (
     <>
-      <header className="page-header">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link to="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Bio</span>
-        </nav>
-        <h1>Bio</h1>
-        <p className="lead">{bio.headline}</p>
-      </header>
+      <PageHeader title="Bio" lead={bio.headline} copy={2} />
 
-      <section className="section prose" aria-labelledby="about-heading">
+      <section className="band split" aria-labelledby="about-heading">
         <h2 id="about-heading">About</h2>
-        <p>{bio.summary}</p>
-        {bio.paragraphs.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
+        <div className="prose">
+          <p>{bio.summary}</p>
+          {bio.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
       </section>
 
-      <section className="section" aria-labelledby="capabilities-heading">
-        <h2 id="capabilities-heading">Focus Areas</h2>
-        <div className="card-grid">
+      <section className="band" aria-labelledby="capabilities-heading">
+        <h2 id="capabilities-heading">Focus areas</h2>
+        <div className="cells">
           {bio.capabilities.map((capability) => (
-            <article key={capability.title} className="card">
+            <article key={capability.title}>
               <h3>{capability.title}</h3>
-              <p className="card-body">{capability.description}</p>
-              <div className="tags">
+              <p>{capability.description}</p>
+              <ul className="skills">
                 {capability.skills.map((skill) => (
-                  <span key={skill} className="tag">
-                    {skill}
-                  </span>
+                  <li key={skill}>{skill}</li>
                 ))}
-              </div>
+              </ul>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section" aria-labelledby="timeline-heading">
+      <section className="band split" aria-labelledby="timeline-heading">
         <h2 id="timeline-heading">Experience</h2>
-        <ol className="timeline">
+        <ol className="rows">
           {bio.timeline.map((item) => (
-            <li key={`${item.period}-${item.role}`} className="card timeline-item">
-              <p className="post-meta">{item.period}</p>
-              <h3>
-                {item.role} — {item.organization}
-              </h3>
-              <p className="card-body">{item.summary}</p>
+            <li key={`${item.period}-${item.role}`} className="row">
+              <p className="row-meta">
+                <span>{item.period}</span>
+              </p>
+              <div>
+                <h3>
+                  {item.role}, {item.organization}
+                </h3>
+                <p>{item.summary}</p>
+              </div>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="section" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">FAQ</h2>
-        <div className="faq-list">
+      <section className="band split" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Questions</h2>
+        <div className="faq">
           {bio.faqs.map((faq) => (
-            <article key={faq.question} className="card faq-item">
+            <article key={faq.question}>
               <h3>{faq.question}</h3>
-              <p className="card-body">{faq.answer}</p>
+              <p>{faq.answer}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section" aria-labelledby="bio-contact-heading">
+      <section className="band split" aria-labelledby="bio-contact-heading">
         <h2 id="bio-contact-heading">Contact</h2>
-        <p className="card-body">
-          Reach out via{' '}
-          <a className="text-link" href={`mailto:${site.author.email}`}>
-            {site.author.email}
-          </a>
-          ,{' '}
-          <a
-            className="text-link"
-            href={site.author.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub
-          </a>
-          , or{' '}
-          <a
-            className="text-link"
-            href={site.author.linkedin}
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn
-          </a>
-          .
-        </p>
+        <ContactRows />
       </section>
     </>
   );

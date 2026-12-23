@@ -11,10 +11,11 @@ Personal site for **Dorad Levinshtein**, built with [Vite](https://vite.dev/), [
   - `robots.txt` (includes search and AI answer engine crawlers)
   - `rss.xml`
   - `llms.txt`
-- **Performance & accessibility**: zero webfont downloads (system font stack), inline SVG favicon, skip link, `:focus-visible` outlines, semantic landmarks, and small client hydration bundle.
+- **Performance & accessibility**: one self-hosted, preloaded variable font (Archivo, 90 kB), inline SVG favicon, skip link, `:focus-visible` outlines, semantic landmarks, and small client hydration bundle.
+- **Carbon-copy design**: whatever a visitor writes on the home page pad (`src/components/Pad.jsx`) is pressed through to every other page, each on its own colour of paper (`--paper` and `--ink` in `src/index.css`). The mark stays in the visitor's tab (`sessionStorage`) and is never sent anywhere.
 - **Bio, Portfolio & Blog**:
   - Bio with focus areas, timeline, and structured FAQ
-  - Portfolio with tag filtering, highlights, and repo/live links
+  - Portfolio with tag filtering (shown from four entries up), highlights, and repo/live links
   - Blog index with tag filtering + individual prerendered article pages with previous/next navigation
 
 ## Development

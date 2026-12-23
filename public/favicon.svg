@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#18181b"/>
-  <text x="32" y="42" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#fafafa">DL</text>
+  <rect width="64" height="64" rx="12" fill="#2b2bbf"/>
+  <path fill="#ffa64d" d="M20 20h36v36H20z"/>
+  <path fill="#ff9fc6" d="M16 16h35v35H16z"/>
+  <path fill="#ffd92e" d="M12 12h34v34H12z"/>
+  <path fill="#fff" d="M8 8h33v33H8z"/>
+  <path fill="#2b2bbf" d="M21.5 13h6v5.500h-6zm0 8.500h6V36h-6z"/>
 </svg>

@@ -1,5 +1,17 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { applyClientMeta, normalizePath } from './seo.js';
+
+// Swaps the page like tearing the top sheet off a pad. The motion itself is the
+// ::view-transition CSS; browsers without support just switch.
+function tearOff(update) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reduceMotion) {
+    update();
+    return;
+  }
+  document.startViewTransition(() => flushSync(update));
+}
 
 const RouterContext = createContext({
   path: '/',
@@ -37,9 +49,11 @@ export function RouterProvider({ initialPath, children }) {
       return;
     }
     window.history.pushState({}, '', next);
-    setPath(next);
+    tearOff(() => {
+      setPath(next);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
     applyClientMeta(next);
-    window.scrollTo(0, 0);
   };
 
   return (

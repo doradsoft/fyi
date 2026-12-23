@@ -1,4 +1,5 @@
 import { RouterProvider, useRouter } from './lib/router.jsx';
+import { MarkProvider } from './lib/mark.jsx';
 import { Layout } from './components/Layout.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { BioPage } from './pages/BioPage.jsx';
@@ -24,9 +25,11 @@ function RouteView() {
 export function App({ initialPath }) {
   return (
     <RouterProvider initialPath={initialPath}>
-      <Layout>
-        <RouteView />
-      </Layout>
+      <MarkProvider>
+        <Layout>
+          <RouteView />
+        </Layout>
+      </MarkProvider>
     </RouterProvider>
   );
 }

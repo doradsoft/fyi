@@ -1,6 +1,18 @@
 import { site } from '../data/site.js';
 import { Link, useRouter } from '../lib/router.jsx';
 
+const pages = {
+  '/': 'home',
+  '/bio/': 'canary',
+  '/portfolio/': 'pink',
+  '/blog/': 'goldenrod',
+};
+
+function getPly(path) {
+  if (path.startsWith('/blog/')) return pages['/blog/'];
+  return pages[path] ?? 'white';
+}
+
 export function Layout({ children }) {
   const { path } = useRouter();
 
@@ -10,7 +22,7 @@ export function Layout({ children }) {
   };
 
   return (
-    <div className="page">
+    <div className={`page ply-${getPly(path)}`}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -25,7 +37,7 @@ export function Layout({ children }) {
               key={item.path}
               to={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-              className={isActive(item.path) ? 'active' : undefined}
+              className={`tab ply-${pages[item.path] === 'home' ? 'white' : pages[item.path]}`}
             >
               {item.label}
             </Link>
@@ -33,7 +45,7 @@ export function Layout({ children }) {
         </nav>
       </header>
 
-      <main id="main-content" className="content">
+      <main id="main-content">
         {children}
       </main>
 
