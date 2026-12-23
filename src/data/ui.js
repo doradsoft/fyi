@@ -14,7 +14,7 @@ export const ui = {
       'Dorad Levinshtein is a software architect building websites, apps and developer tools.',
     firstName: 'Dorad',
     lastName: 'Levinshtein',
-    tagline: 'Software, Torah and family, all under one roof.',
+    tagline: 'Torah, family and software.',
     rooms: {
       work: {
         title: 'CV',
@@ -81,7 +81,7 @@ export const ui = {
     siteDescription: 'דורעד לוינשטיין, ארכיטקט תוכנה, בונה אתרים, אפליקציות וכלי פיתוח.',
     firstName: 'דורעד',
     lastName: 'לוינשטיין',
-    tagline: 'תוכנה, תורה ומשפחה. הכול תחת קורת גג אחת.',
+    tagline: 'תורה, משפחה ותוכנה.',
     rooms: {
       work: {
         title: 'קורות חיים',
