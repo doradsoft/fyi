@@ -22,7 +22,7 @@ export const projects = [
     featured: true,
     tags: ['Kotlin', 'Android', 'iOS'],
     repoUrl: 'https://github.com/doradsoft/Ulpan',
-    liveUrl: 'https://play.google.com/store/apps/details?id=com.doradsoft.ulpan',
+    liveUrl: 'https://ulpan.games',
     en: {
       title: 'Ulpan',
       kind: 'Educational games for Israeli children',
