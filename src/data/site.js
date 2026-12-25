@@ -10,7 +10,7 @@ export const site = {
   author: {
     name: 'Dorad Levinshtein',
     alternateName: 'doradsoft',
-    role: 'Software Architect',
+    role: 'Software Engineer',
     email: 'doradsoft@gmail.com',
     github: 'https://github.com/doradsoft',
     linkedin: 'https://www.linkedin.com/in/dorad-levinshtein/',
