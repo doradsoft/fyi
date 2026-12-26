@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { posts } from '../../data/posts.js';
-import { localize } from '../../lib/i18n.js';
+import { getPosts } from '../../data/posts.js';
 import { Link, useRouter } from '../../lib/router.jsx';
 import { Typed, useText } from '../../lib/typing.jsx';
 import { OffWorkFloor } from './OffWorkFloor.jsx';
@@ -91,9 +90,8 @@ export function House() {
         ]}
       >
         <ul>
-          {posts
+          {getPosts(lang)
             .slice(0, 2)
-            .map((post) => localize(post, lang))
             .map((post) => (
               <li key={post.slug}>
                 <Link to={`/blog/${post.slug}/`}>

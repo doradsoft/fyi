@@ -470,6 +470,30 @@ input:focus-visible {
   margin-top: 0.5em;
 }
 
+.prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: 22px;
+  border-inline-start: 3px solid var(--accent);
+}
+
+.prose cite {
+  color: var(--muted);
+  font-style: normal;
+}
+
+.prose code {
+  font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.prose pre {
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: var(--slab);
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
 .callout {
   padding: 22px 26px;
   border-radius: 12px;

@@ -1,7 +1,7 @@
 import { site, absoluteUrl } from '../data/site.js';
 import { bio as bios } from '../data/bio.js';
 import { projects as allProjects } from '../data/projects.js';
-import { posts as allPosts, getPostBySlug } from '../data/posts.js';
+import { posts as allPosts, existsIn, getPost, getPosts, getPostSlug } from '../data/posts.js';
 import { ui } from '../data/ui.js';
 import { getLanguage, languages, localize, localizePath, splitPath } from './i18n.js';
 
@@ -56,7 +56,7 @@ export function getRouteMeta(pathname) {
   const fullName = `${text.firstName} ${text.lastName}`;
   const bio = bios[lang];
   const projects = allProjects.map((project) => localize(project, lang));
-  const posts = allPosts.map((post) => localize(post, lang));
+  const posts = getPosts(lang);
   const localUrl = (to) => absoluteUrl(localizePath(to, lang));
   const crumb = (key, to) => ({ name: text[key], path: localizePath(to, lang) });
 
@@ -212,11 +212,9 @@ export function getRouteMeta(pathname) {
     };
   }
 
-  if (route.startsWith('/blog/')) {
-    const slug = route.replace(/^\/blog\//, '').replace(/\/$/, '');
-    const entry = getPostBySlug(slug);
-    if (entry) {
-      const post = localize(entry, lang);
+  if (getPostSlug(route)) {
+    const post = getPost(getPostSlug(route), lang);
+    if (post) {
       const title = `${post.title} — ${fullName}`;
       return {
         path,
@@ -270,14 +268,23 @@ export function getRouteMeta(pathname) {
 }
 
 export function getAllStaticRoutes() {
-  const routes = [
-    '/',
-    '/bio/',
-    '/portfolio/',
-    '/blog/',
-    ...allPosts.map((post) => `/blog/${post.slug}/`),
+  const routes = ['/', '/bio/', '/portfolio/', '/blog/'];
+  return [
+    ...languages.flatMap(({ code }) => routes.map((route) => localizePath(route, code))),
+    ...allPosts.map((post) => localizePath(`/blog/${post.slug}/`, post.lang)),
   ];
-  return languages.flatMap(({ code }) => routes.map((route) => localizePath(route, code)));
+}
+
+// The same page in each language that has it.
+function getAlternates(route) {
+  return languages
+    .filter(({ code }) => existsIn(route, code))
+    .map(({ code }) => ({ code, url: absoluteUrl(localizePath(route, code)) }));
+}
+
+export function getFeedTitle(lang) {
+  const text = ui[lang];
+  return `${text.firstName} ${text.lastName} — ${text.blog}`;
 }
 
 export function buildHeadTags(meta) {
@@ -305,11 +312,13 @@ export function buildHeadTags(meta) {
   ];
 
   if (!meta.robots) {
-    for (const { code } of languages) {
-      const url = absoluteUrl(localizePath(meta.route, code));
+    for (const { code, url } of getAlternates(meta.route)) {
       tags.push(`<link rel="alternate" hreflang="${code}" href="${escapeAttr(url)}" />`);
     }
   }
+  tags.push(
+    `<link rel="alternate" type="application/rss+xml" title="${escapeAttr(getFeedTitle(meta.lang))}" href="${ui[meta.lang].rssPath}" />`
+  );
   if (meta.publishedTime) {
     tags.push(
       `<meta property="article:published_time" content="${escapeAttr(meta.publishedTime)}" />`
@@ -343,9 +352,16 @@ export function applyClientMeta(pathname) {
 
   setMeta('meta[name="description"]', 'content', meta.description);
   setMeta('link[rel="canonical"]', 'href', absoluteUrl(meta.path));
-  for (const { code } of languages) {
-    setMeta(`link[hreflang="${code}"]`, 'href', absoluteUrl(localizePath(meta.route, code)));
+  for (const link of document.querySelectorAll('link[hreflang]')) link.remove();
+  for (const { code, url } of meta.robots ? [] : getAlternates(meta.route)) {
+    const link = document.createElement('link');
+    link.rel = 'alternate';
+    link.hreflang = code;
+    link.href = url;
+    document.head.appendChild(link);
   }
+  setMeta('link[type="application/rss+xml"]', 'href', ui[meta.lang].rssPath);
+  setMeta('link[type="application/rss+xml"]', 'title', getFeedTitle(meta.lang));
   setMeta('meta[property="og:title"]', 'content', meta.title);
   setMeta('meta[property="og:description"]', 'content', meta.description);
   setMeta('meta[property="og:url"]', 'content', absoluteUrl(meta.path));

@@ -16,16 +16,13 @@ function xmlEscape(value) {
     .replace(/'/g, '&apos;');
 }
 
-function buildSitemapXml(routes, absoluteUrl, posts) {
-  const lastModByRoute = new Map();
-  for (const post of posts) {
-    lastModByRoute.set(`/blog/${post.slug}/`, post.dateModified || post.datePublished);
-  }
-  const latestPostDate = posts[0]?.dateModified || new Date().toISOString().slice(0, 10);
+function buildSitemapXml(routes, absoluteUrl, getPostDate) {
+  const today = new Date().toISOString().slice(0, 10);
+  const latestPostDate = routes.map(getPostDate).filter(Boolean).sort().at(-1) ?? today;
 
   const urls = routes
     .map((route) => {
-      const lastmod = lastModByRoute.get(route.replace(/^\/he\//, '/')) || latestPostDate;
+      const lastmod = getPostDate(route) ?? latestPostDate;
       const isHome = route === '/' || route === '/he/';
       const priority = isHome ? '1.0' : /\/blog\/.+/.test(route) ? '0.8' : '0.9';
       return [
@@ -69,10 +66,10 @@ function buildRobotsTxt(absoluteUrl) {
   ].join('\n');
 }
 
-function buildRssXml(site, description, posts, absoluteUrl) {
-  const items = posts
+function buildRssXml(feed, absoluteUrl) {
+  const items = feed.posts
     .map((post) => {
-      const url = absoluteUrl(`/blog/${post.slug}/`);
+      const url = absoluteUrl(post.path);
       const pubDate = new Date(`${post.datePublished}T00:00:00Z`).toUTCString();
       return [
         '    <item>',
@@ -90,11 +87,11 @@ function buildRssXml(site, description, posts, absoluteUrl) {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     '  <channel>',
-    `    <title>${xmlEscape(`${site.name} — Blog`)}</title>`,
-    `    <link>${xmlEscape(absoluteUrl('/blog/'))}</link>`,
-    `    <description>${xmlEscape(description)}</description>`,
-    '    <language>en-us</language>',
-    `    <atom:link href="${xmlEscape(absoluteUrl('/rss.xml'))}" rel="self" type="application/rss+xml" />`,
+    `    <title>${xmlEscape(feed.title)}</title>`,
+    `    <link>${xmlEscape(absoluteUrl(feed.blogPath))}</link>`,
+    `    <description>${xmlEscape(feed.description)}</description>`,
+    `    <language>${feed.lang}</language>`,
+    `    <atom:link href="${xmlEscape(absoluteUrl(feed.path))}" rel="self" type="application/rss+xml" />`,
     items,
     '  </channel>',
     '</rss>',
@@ -117,9 +114,10 @@ function buildLlmsTxt(site, bio, projects, posts, absoluteUrl) {
     `- [Home](${absoluteUrl('/')}): Overview, contact links, featured portfolio, and latest writing.`,
     `- [CV](${absoluteUrl('/bio/')}): Experience, skills, education, and a resume to download.`,
     `- [Projects](${absoluteUrl('/portfolio/')}): Selected software engineering projects.`,
-    `- [Writing](${absoluteUrl('/blog/')}): Articles and notes.`,
+    `- [Blog](${absoluteUrl('/blog/')}): Technical posts, in English.`,
+    `- [Hidushim](${absoluteUrl('/he/blog/')}): Original Torah insights, in Hebrew.`,
     '',
-    `Every page is also available in Hebrew under ${absoluteUrl('/he/')}.`,
+    `The home page, CV and projects are also available in Hebrew under ${absoluteUrl('/he/')}.`,
     '',
     '## Projects',
     ...projects.map(
@@ -128,7 +126,7 @@ function buildLlmsTxt(site, bio, projects, posts, absoluteUrl) {
     '',
     '## Blog Posts',
     ...posts.map(
-      (post) => `- [${post.title}](${absoluteUrl(`/blog/${post.slug}/`)}) (${post.datePublished}): ${post.description}`
+      (post) => `- [${post.title}](${absoluteUrl(post.path)}) (${post.lang}, ${post.datePublished}): ${post.description}`
     ),
     '',
   ];
@@ -146,7 +144,8 @@ async function main() {
   const templatePath = path.join(distDir, 'index.html');
   const template = await readFile(templatePath, 'utf8');
   const serverEntryUrl = pathToFileURL(path.join(serverDir, 'entry-server.js')).href;
-  const { render, getAllStaticRoutes, site, absoluteUrl, english } = await import(serverEntryUrl);
+  const { render, getAllStaticRoutes, getPostDate, site, absoluteUrl, english, feeds } =
+    await import(serverEntryUrl);
   const { bio, projects, posts } = english;
 
   const routes = getAllStaticRoutes();
@@ -166,15 +165,13 @@ async function main() {
   // Generate SEO & AEO discovery files
   await writeFile(
     path.join(distDir, 'sitemap.xml'),
-    buildSitemapXml(routes, absoluteUrl, posts),
+    buildSitemapXml(routes, absoluteUrl, getPostDate),
     'utf8'
   );
   await writeFile(path.join(distDir, 'robots.txt'), buildRobotsTxt(absoluteUrl), 'utf8');
-  await writeFile(
-    path.join(distDir, 'rss.xml'),
-    buildRssXml(site, english.description, posts, absoluteUrl),
-    'utf8'
-  );
+  for (const feed of feeds) {
+    await writeFile(path.join(distDir, feed.path), buildRssXml(feed, absoluteUrl), 'utf8');
+  }
   await writeFile(
     path.join(distDir, 'llms.txt'),
     buildLlmsTxt(site, bio, projects, posts, absoluteUrl),
@@ -184,7 +181,7 @@ async function main() {
   // Clean up temporary SSR build folder
   await rm(serverDir, { recursive: true, force: true });
 
-  console.log(`Prerendered ${routes.length} routes + 404.html, sitemap.xml, robots.txt, rss.xml, llms.txt`);
+  console.log(`Prerendered ${routes.length} routes + 404.html, sitemap.xml, robots.txt, RSS feeds, llms.txt`);
 }
 
 main().catch((err) => {

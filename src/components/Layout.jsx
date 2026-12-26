@@ -1,4 +1,5 @@
 import { BrandIcon } from './BrandIcons.jsx';
+import { existsIn } from '../data/posts.js';
 import { site } from '../data/site.js';
 import { languages } from '../lib/i18n.js';
 import { Link, useRouter } from '../lib/router.jsx';
@@ -32,7 +33,7 @@ export function Layout({ children }) {
           {languages.map((language) => (
             <Link
               key={language.code}
-              to={route}
+              to={existsIn(route, language.code) ? route : '/blog/'}
               lang={language.code}
               hrefLang={language.code}
               aria-label={language.name}
@@ -60,7 +61,7 @@ export function Layout({ children }) {
           <a href={site.author.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <BrandIcon name="linkedin" />
           </a>
-          <a href="/rss.xml">RSS</a>
+          <a href={text.rssPath}>RSS</a>
           <a href="/llms.txt">llms.txt</a>
         </div>
       </footer>

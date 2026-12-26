@@ -1,6 +1,7 @@
-import { posts as allPosts, getPostBySlug } from '../data/posts.js';
+import { PostBlocks } from '../components/PostBlocks.jsx';
+import { getPost, getPosts } from '../data/posts.js';
 import { site } from '../data/site.js';
-import { formatDate, localize } from '../lib/i18n.js';
+import { formatDate } from '../lib/i18n.js';
 import { Link, useRouter } from '../lib/router.jsx';
 import { useText } from '../lib/typing.jsx';
 import { NotFoundPage } from './NotFoundPage.jsx';
@@ -8,13 +9,12 @@ import { NotFoundPage } from './NotFoundPage.jsx';
 export function BlogPostPage({ slug }) {
   const { lang } = useRouter();
   const text = useText();
-  const entry = getPostBySlug(slug);
-  if (!entry) {
+  const post = getPost(slug, lang);
+  if (!post) {
     return <NotFoundPage />;
   }
 
-  const post = localize(entry, lang);
-  const posts = allPosts.map((item) => localize(item, lang));
+  const posts = getPosts(lang);
   const currentIndex = posts.findIndex((item) => item.slug === slug);
   const previousPost = currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
   const nextPost = currentIndex > 0 ? posts[currentIndex - 1] : null;
@@ -42,28 +42,7 @@ export function BlogPostPage({ slug }) {
 
       <div className="band article-body">
         <div className="prose">
-          {post.blocks.map((block, index) => {
-            if (block.type === 'heading') {
-              return <h2 key={index}>{block.text}</h2>;
-            }
-            if (block.type === 'list') {
-              return (
-                <ul key={index}>
-                  {block.items.map((item, itemIndex) => (
-                    <li key={itemIndex}>{item}</li>
-                  ))}
-                </ul>
-              );
-            }
-            if (block.type === 'callout') {
-              return (
-                <aside key={index} className="callout">
-                  {block.text}
-                </aside>
-              );
-            }
-            return <p key={index}>{block.text}</p>;
-          })}
+          <PostBlocks blocks={post.blocks} />
         </div>
         <aside className="author">
           <p>

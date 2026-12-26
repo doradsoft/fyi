@@ -9,7 +9,7 @@ Personal site for **Dorad Levinshtein**, built with [Vite](https://vite.dev/), [
 - **Machine-readable discovery files** emitted on every build:
   - `sitemap.xml`
   - `robots.txt` (includes search and AI answer engine crawlers)
-  - `rss.xml`
+  - `rss.xml` and `he/rss.xml`, one feed per language
   - `llms.txt`
 - **Performance & accessibility**: one self-hosted, preloaded variable font (Rubik, 45 kB for Latin and Hebrew), inline SVG favicon, skip link, `:focus-visible` outlines, semantic landmarks, and small client hydration bundle.
 - **English and Hebrew**: every page is prerendered in both languages, with Hebrew under `/he/`, right-to-left layout and `hreflang` links. Switching language briefly shows the text as if typed in the wrong keyboard layout (`src/lib/typing.jsx`).
@@ -51,4 +51,4 @@ Every entry has an `en` and a `he` version side by side.
 - Interface text and page descriptions: `src/data/ui.js`
 - Bio, capabilities, timeline & FAQ: `src/data/bio.js`
 - Portfolio projects: `src/data/projects.js`
-- Blog posts: `src/data/posts.js`
+- Blog posts: `src/data/posts.js`. Unlike the rest, the languages are separate: technical posts in English, Hidushim in Hebrew.
