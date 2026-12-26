@@ -37,21 +37,21 @@ export const projects = [
     },
   },
   {
-    id: 'html-flip-book',
+    id: 'flip-book',
     featured: true,
-    tags: ['TypeScript', 'React', 'npm'],
-    repoUrl: 'https://github.com/doradsoft/html-flip-book',
-    liveUrl: 'https://doradsoft.github.io/html-flip-book/',
+    tags: ['TypeScript', 'React', 'Swift'],
+    repoUrl: 'https://github.com/doradsoft/flip-book',
+    liveUrl: 'https://doradsoft.github.io/flip-book/',
     en: {
-      title: 'HTML Flip Book',
-      kind: 'Library',
+      title: 'Flip Book',
+      kind: 'Library for the web and iOS',
       summary:
-        'Realistic page turning for the browser, by touch or mouse. It opens from the left for English and from the right for Hebrew.',
+        'Realistic page turning for websites, iPhone and iPad. A book opens from the left for English and from the right for Hebrew.',
     },
     he: {
-      title: 'HTML Flip Book',
-      kind: 'ספרייה',
-      summary: 'דפדוף מציאותי בדפדפן, במגע או בעכבר. ספר באנגלית נפתח משמאל, וספר בעברית נפתח מימין.',
+      title: 'Flip Book',
+      kind: 'ספרייה לאתרים ול־iOS',
+      summary: 'דפדוף מציאותי באתרים, באייפון ובאייפד. ספר באנגלית נפתח משמאל, וספר בעברית נפתח מימין.',
     },
   },
   {

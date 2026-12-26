@@ -2,7 +2,7 @@ export const bio = {
   en: {
     headline: 'Software architect at Synopsys.',
     summary:
-      'Dorad Levinshtein (doradsoft) is a software architect at Synopsys who also builds websites, apps and developer tools, including Bible on Site, Ulpan and HTML Flip Book.',
+      'Dorad Levinshtein (doradsoft) is a software architect at Synopsys who also builds websites, apps and developer tools, including Bible on Site, Ulpan and Flip Book.',
     paragraphs: [
       'An experienced software engineer who adapts to what the organization needs and to what makes each role unique. Father of three sweet children.',
     ],
@@ -131,7 +131,7 @@ export const bio = {
   he: {
     headline: 'ארכיטקט תוכנה ב־Synopsys.',
     summary:
-      'דורעד לוינשטיין (doradsoft), ארכיטקט תוכנה ב־Synopsys, בונה גם אתרים, אפליקציות וכלי פיתוח, בהם תנך על הפרק, אולפן ו־HTML Flip Book.',
+      'דורעד לוינשטיין (doradsoft), ארכיטקט תוכנה ב־Synopsys, בונה גם אתרים, אפליקציות וכלי פיתוח, בהם תנך על הפרק, אולפן ו־Flip Book.',
     paragraphs: [
       'מהנדס תוכנה מנוסה, שמתאים את עצמו לצרכים של הארגון ולמה שמייחד כל תפקיד. אבא לשלושה ילדים מתוקים.',
     ],
