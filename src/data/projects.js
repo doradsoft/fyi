@@ -44,14 +44,14 @@ export const projects = [
     liveUrl: 'https://doradsoft.github.io/flip-book/',
     en: {
       title: 'Flip Book',
-      kind: 'Library for the web and iOS',
+      kind: 'Library for the web, Android and iOS',
       summary:
-        'Realistic page turning for websites, iPhone and iPad. A book opens from the left for English and from the right for Hebrew.',
+        'Realistic page turning for websites, Android, iPhone and iPad. A book opens from the left for English and from the right for Hebrew.',
     },
     he: {
       title: 'Flip Book',
-      kind: 'ספרייה לאתרים ול־iOS',
-      summary: 'דפדוף מציאותי באתרים, באייפון ובאייפד. ספר באנגלית נפתח משמאל, וספר בעברית נפתח מימין.',
+      kind: 'ספרייה לאתרים, לאנדרואיד ול־iOS',
+      summary: 'דפדוף מציאותי באתרים, באנדרואיד, באייפון ובאייפד. ספר באנגלית נפתח משמאל, וספר בעברית נפתח מימין.',
     },
   },
   {
