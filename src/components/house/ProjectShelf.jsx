@@ -26,7 +26,7 @@ const objects = {
       </g>
     </>
   ),
-  'html-flip-book': (
+  'flip-book': (
     <>
       <path d="M22 112V50q34-12 63 4v62q-30-14-63-4z" fill="#eaf6f3" />
       <path d="M148 112V50q-34-12-63 4v62q30-14 63-4z" fill="#a9cfd2" />
